@@ -4,20 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado del proyecto
 
-Proyecto académico (UTPL) de gestión de proyectos. La rama `main` contiene la base compartida de la aplicación:
-- Esqueleto Laravel 12 MVC con MongoDB (`mongodb/laravel-mongodb`), Vite + Tailwind CSS v4 y layout base WCAG 2.2 AA en español.
-- Herramientas base de calidad: `pint.json`, `phpstan.neon.dist` y `phpunit.xml.dist`.
-- Configuración de Spec Kit en `.specify/` y Constitución del proyecto en `.specify/memory/constitution.md`.
+Proyecto académico (UTPL) de gestión de proyectos. Implementación base (`001-base-y-ci`) en progreso sobre la rama `iteracion-1-mvp`:
+- Esqueleto Laravel 12 MVC con MongoDB (`mongodb/laravel-mongodb`), Blade + Tailwind CSS v4 y `HealthCheckService` (`/`, `/health`).
+- Entorno contenedorizado en `docker-compose.yml` (app, MongoDB 7, SonarQube) y pipeline CI en `.github/workflows/ci-pr.yml`.
+- Especificaciones SDD gestionadas con Spec Kit en `.specify/` y `specs/`.
 
-Las funcionalidades por especificación se desarrollan en las ramas de iteración (`iteracion-1-mvp` a `iteracion-4-gestion-operacion`).
-
-## Comandos base de verificación
+## Comandos principales (dentro de Docker Compose)
 
 ```bash
-php vendor/bin/pint --test
-php vendor/bin/phpstan analyse --memory-limit=512M
-php vendor/bin/phpunit --configuration phpunit.xml.dist
-npm run build
+docker compose up -d --build
+docker compose exec app ./vendor/bin/pint --test
+docker compose exec app ./vendor/bin/phpstan analyse
+docker compose exec app ./vendor/bin/phpunit --coverage-clover build/logs/clover.xml
+docker compose exec app php scripts/check-coverage.php 80
 ```
 
 ## Marco de referencia: PMBOK 7.ª edición

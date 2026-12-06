@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-use Illuminate\Http\Response;
+use App\Http\Controllers\HealthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function (): Response {
-    return response('Gestor de Proyectos PMBOK - Base inicial', 200);
-})->name('home');
+Route::get('/', [HealthController::class, 'index'])->name('home');
+Route::get('/health', [HealthController::class, 'health'])->name('health');
