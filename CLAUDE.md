@@ -4,7 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado del proyecto
 
-Proyecto académico (UTPL) de gestión de proyectos. Por ahora no hay código fuente, ni sistema de build, ni tests: el directorio solo contiene la configuración de skills de Claude Code. Actualiza este archivo cuando se añada código o entregables.
+Proyecto académico (UTPL) de gestión de proyectos. La rama `main` contiene la base compartida de la aplicación:
+- Esqueleto Laravel 12 MVC con MongoDB (`mongodb/laravel-mongodb`), Vite + Tailwind CSS v4 y layout base WCAG 2.2 AA en español.
+- Herramientas base de calidad: `pint.json`, `phpstan.neon.dist` y `phpunit.xml.dist`.
+- Configuración de Spec Kit en `.specify/` y Constitución del proyecto en `.specify/memory/constitution.md`.
+
+Las funcionalidades por especificación se desarrollan en las ramas de iteración (`iteracion-1-mvp` a `iteracion-4-gestion-operacion`).
+
+## Comandos base de verificación
+
+```bash
+php vendor/bin/pint --test
+php vendor/bin/phpstan analyse --memory-limit=512M
+php vendor/bin/phpunit --configuration phpunit.xml.dist
+npm run build
+```
 
 ## Marco de referencia: PMBOK 7.ª edición
 
@@ -12,12 +26,7 @@ Todos los entregables de gestión de proyectos siguen la **7.ª edición del PMB
 
 ## Skills del proyecto
 
-Las skills viven en `.claude/skills/` y se instalaron con el CLI `skills`; `skills-lock.json` fija el repositorio de origen, el commit y el hash de cada una. No edites a mano las carpetas de skills: reinstala o actualiza con el CLI.
-
-```bash
-# Instalar una skill para Claude Code en este proyecto
-npx skills add <url-del-repo> --skill <nombre> -a claude-code -y
-```
+Las skills viven en `.claude/skills/` (`skills-lock.json` fija el origen de las instaladas externamente y Spec Kit gestiona las `speckit-*`). No edites a mano las carpetas de skills: reinstala o actualiza con el CLI correspondiente.
 
 | Skill | Origen | Uso |
 |---|---|---|
@@ -25,3 +34,4 @@ npx skills add <url-del-repo> --skill <nombre> -a claude-code -y
 | `senior-architect` | alirezarezvani/claude-skills | Decisiones de arquitectura, ADRs, diagramas Mermaid (incluye scripts Python en `scripts/`) |
 | `modern-web-guidance` | GoogleChrome/modern-web-guidance | Buenas prácticas actuales de HTML/CSS/JS del lado del cliente |
 | `chrome-extensions` | GoogleChrome/modern-web-guidance | Extensiones de Chrome con Manifest V3 |
+| `speckit-*` | github/spec-kit | Flujo SDD (`constitution`, `specify`, `clarify`, `plan`, `checklist`, `tasks`, `analyze`, `implement`) |
