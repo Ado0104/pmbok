@@ -27,7 +27,7 @@ description: "Lista ordenada de tareas TDD para la spec 002-usuarios-roles"
 
 ## Phase 4: T003 — Inicio de Sesión, Cierre de Sesión y Recuperación de Contraseña
 
-- [ ] T003 Escribir pruebas TDD (`AuthServiceTest`, `AuthenticationTest`, `PasswordResetTest`) e implementar `AuthService`, `LoginController`, `PasswordResetController`, Form Requests y vistas accesibles WCAG 2.2 AA en español.
+- [x] T003 Escribir pruebas TDD (`AuthServiceTest`, `AuthenticationTest`, `PasswordResetTest`) e implementar `AuthService`, `LoginController`, `PasswordResetController`, Form Requests y vistas accesibles WCAG 2.2 AA en español.
 
 ---
 

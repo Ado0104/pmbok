@@ -29,5 +29,6 @@
         <env name="MONGODB_DATABASE" value="pmbok_gestor_test"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="MAIL_MAILER" value="array"/>
     </php>
 </phpunit>
