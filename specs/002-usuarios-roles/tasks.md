@@ -21,7 +21,7 @@ description: "Lista ordenada de tareas TDD para la spec 002-usuarios-roles"
 
 ## Phase 3: T002 — Bitácora de Auditoría (`AuditService`) e Índices MongoDB
 
-- [ ] T002 Escribir pruebas TDD (`AuditServiceTest`, `AuditLogPolicyTest`, `AuditLogAccessTest`) e implementar `AuditService`, `AuditLogPolicy` y comando `mongodb:ensure-indexes` con sanitización de secretos.
+- [x] T002 Escribir pruebas TDD (`AuditServiceTest`, `AuditLogPolicyTest`, `AuditLogAccessTest`) e implementar `AuditService`, `AuditLogPolicy` y comando `mongodb:ensure-indexes` con sanitización de secretos.
 
 ---
 
