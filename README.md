@@ -18,6 +18,10 @@ Servicios disponibles:
 ## Comandos de calidad y pruebas
 
 ```bash
+# Crear índices MongoDB y usuarios de prueba (1 Superadmin y 3 Gerentes)
+php artisan mongodb:ensure-indexes
+php artisan db:seed --class=UserSeeder
+
 # Formato (Laravel Pint)
 docker compose exec app ./vendor/bin/pint --test
 

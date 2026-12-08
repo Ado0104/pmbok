@@ -39,4 +39,4 @@ description: "Lista ordenada de tareas TDD para la spec 002-usuarios-roles"
 
 ## Phase 6: T005 — Aislamiento por Proyecto, Vista de Auditoría y Cierre de Spec
 
-- [ ] T005 Escribir pruebas TDD (`ProjectPolicyTest`, `ProjectIsolationTest`, `AuditLogFilterTest`) e implementar `ProjectPolicy`, `ProjectAccessController`, `AuditLogController`, middleware `EnsureUserIsActive`, navegación por rol en `layouts/app.blade.php`, `UserSeeder`, actualización de documentación y verificación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite).
+- [x] T005 Escribir pruebas TDD (`ProjectPolicyTest`, `ProjectIsolationTest`, `AuditLogFilterTest`) e implementar `ProjectPolicy`, `ProjectAccessController`, `AuditLogController`, middleware `EnsureUserIsActive`, navegación por rol en `layouts/app.blade.php`, `UserSeeder`, actualización de documentación y verificación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite).

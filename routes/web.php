@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\ProjectAccessController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HealthController::class, 'index'])->name('home');
@@ -20,8 +22,13 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/restablecer-contrasena', [PasswordResetController::class, 'update'])->name('password.update');
 });
 
-Route::middleware('auth')->group(function (): void {
+Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::get('/proyectos', [ProjectAccessController::class, 'index'])->name('projects.index');
+    Route::get('/proyectos/{project}', [ProjectAccessController::class, 'show'])->name('projects.show');
+
+    Route::get('/auditoria', [AuditLogController::class, 'index'])->name('admin.audit.index');
 
     Route::prefix('admin/usuarios')->name('admin.users.')->group(function (): void {
         Route::get('/', [UserController::class, 'index'])->name('index');

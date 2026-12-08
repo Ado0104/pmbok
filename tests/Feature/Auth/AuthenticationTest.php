@@ -46,7 +46,7 @@ class AuthenticationTest extends TestCase
             'password' => 'ClaveSegura123!',
         ]);
 
-        $loginResponse->assertRedirect('/');
+        $loginResponse->assertRedirect('/proyectos');
         $this->assertAuthenticatedAs($user);
 
         $logoutResponse = $this->post('/logout');

@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado del proyecto
 
-Proyecto académico (UTPL) de gestión de proyectos. Implementación base (`001-base-y-ci`) en progreso sobre la rama `iteracion-1-mvp`:
-- Esqueleto Laravel 12 MVC con MongoDB (`mongodb/laravel-mongodb`), Blade + Tailwind CSS v4 y `HealthCheckService` (`/`, `/health`).
-- Entorno contenedorizado en `docker-compose.yml` (app, MongoDB 7, SonarQube) y pipeline CI en `.github/workflows/ci-pr.yml`.
+Proyecto académico (UTPL) de gestión de proyectos. Implementación en progreso sobre la rama `iteracion-1-mvp`:
+- **Spec `001-base-y-ci`:** esqueleto Laravel 12 MVC con MongoDB (`mongodb/laravel-mongodb`), Blade + Tailwind CSS v4, `HealthCheckService` (`/`, `/health`), Docker Compose y pipeline CI en `.github/workflows/ci-pr.yml`.
+- **Spec `002-usuarios-roles`:** autenticación, recuperación de contraseña, roles `Superadmin` y `Administrador`, gestión de usuarios, aislamiento por proyecto (`ProjectPolicy`) y bitácora de auditoría (`AuditService` / `/auditoria`).
 - Especificaciones SDD gestionadas con Spec Kit en `.specify/` y `specs/`.
 
 ## Comandos principales (dentro de Docker Compose)
