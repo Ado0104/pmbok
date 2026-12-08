@@ -33,7 +33,7 @@ description: "Lista ordenada de tareas TDD para la spec 002-usuarios-roles"
 
 ## Phase 5: T004 — Gestión de Usuarios y Roles por Superadmin
 
-- [ ] T004 Escribir pruebas TDD (`UserPolicyTest`, `UserManagementServiceTest`, `UserManagementTest`) e implementar `UserPolicy`, `UserManagementService`, `UserController`, Form Requests y vistas CRUD de usuarios en español.
+- [x] T004 Escribir pruebas TDD (`UserPolicyTest`, `UserManagementServiceTest`, `UserManagementTest`) e implementar `UserPolicy`, `UserManagementService`, `UserController`, Form Requests y vistas CRUD de usuarios en español.
 
 ---
 
