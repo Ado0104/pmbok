@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Concerns;
+
+use Illuminate\Support\Facades\DB;
+
+trait RefreshesMongoDatabase
+{
+    protected function refreshMongoDatabase(): void
+    {
+        $connection = DB::connection('mongodb');
+        if (! method_exists($connection, 'getDatabase')) {
+            return;
+        }
+
+        $database = $connection->getDatabase();
+        foreach (['users', 'audit_logs', 'projects', 'password_reset_tokens'] as $collection) {
+            $database->selectCollection($collection)->deleteMany([]);
+        }
+    }
+}

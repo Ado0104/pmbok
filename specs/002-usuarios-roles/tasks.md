@@ -15,7 +15,7 @@ description: "Lista ordenada de tareas TDD para la spec 002-usuarios-roles"
 
 ## Phase 2: T001 — Núcleo de Autenticación, Modelos MongoDB y Roles
 
-- [ ] T001 Configurar `config/auth.php`, `config/hashing.php`, `config/mail.php`, `App\Enums\UserRole`, modelos MongoDB (`User`, `AuditLog`, `Project`, `PasswordResetToken`), trait de pruebas `RefreshesMongoDatabase` y pruebas unitarias base de modelos.
+- [x] T001 Configurar `config/auth.php`, `config/hashing.php`, `config/mail.php`, `App\Enums\UserRole`, modelos MongoDB (`User`, `AuditLog`, `Project`, `PasswordResetToken`), trait de pruebas `RefreshesMongoDatabase` y pruebas unitarias base de modelos.
 
 ---
 
