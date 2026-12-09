@@ -132,13 +132,13 @@ jobs:
           fi
 
       - name: Ejecutar análisis SonarQube
-        uses: SonarSource/sonarqube-scan-action@v4
+        uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ steps.meta.outputs.host_url }}
         with:
           args: >
-            ${{ vars.SONAR_ORGANIZATION != '' && format('-Dsonar.organization={0}', vars.SONAR_ORGANIZATION) || '' }}
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION || 'ado0104' }}
 
       - name: Evaluar Quality Gate (bloqueante)
         id: qg
