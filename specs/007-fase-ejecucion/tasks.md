@@ -14,7 +14,7 @@ description: "Lista ordenada de tareas TDD para la spec 007-fase-ejecucion"
 
 ## Phase 3: T002 — Servicios de Kanban/AC, Incidentes y Entregables
 
-- [ ] T002 Escribir pruebas TDD (`ExecutionServicesTest`) e implementar `ExecutionTaskService`, `IncidentService` y `ExecutionDeliverableService` (avance real, AC acumulado, rechazo de entregable que vuelve a trabajo, auditoría y sincronización `EJE-TAREAS-COSTOS` y `EJE-ENTREGABLES`).
+- [x] T002 Escribir pruebas TDD (`ExecutionServicesTest`) e implementar `ExecutionTaskService`, `IncidentService` y `ExecutionDeliverableService` (avance real, AC acumulado, rechazo de entregable que vuelve a trabajo, auditoría y sincronización `EJE-TAREAS-COSTOS` y `EJE-ENTREGABLES`).
 
 ## Phase 4: T003 — Controladores, Form Requests y Rutas de Ejecución
 
