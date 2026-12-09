@@ -101,6 +101,7 @@ jobs:
     name: 3. SonarQube Quality Gate
     runs-on: ubuntu-latest
     needs: tests
+    if: github.event_name == 'pull_request' || github.ref_name == 'main'
     outputs:
       gate_status: ${{ steps.qg.outputs.quality-gate-status || 'FAILED' }}
       sonar_url: ${{ steps.meta.outputs.sonar_url }}
