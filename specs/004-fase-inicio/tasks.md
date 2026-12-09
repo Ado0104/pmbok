@@ -10,7 +10,7 @@ description: "Lista ordenada de tareas TDD para la spec 004-fase-inicio"
 
 ## Phase 2: T001 — Enums, Modelos MongoDB e Índices de Inicio
 
-- [ ] T001 Escribir pruebas unitarias TDD (`InitiationModelsTest`) e implementar enums (`CharterStatus`, `PowerInterestLevel`, `StakeholderQuadrant`), modelos (`ProjectCharter`, `Stakeholder`), actualización de índices en `EnsureMongoIndexesCommand` y `RefreshesMongoDatabase`.
+- [x] T001 Escribir pruebas unitarias TDD (`InitiationModelsTest`) e implementar enums (`CharterStatus`, `PowerInterestLevel`, `StakeholderQuadrant`), modelos (`ProjectCharter`, `Stakeholder`), actualización de índices en `EnsureMongoIndexesCommand` y `RefreshesMongoDatabase`.
 
 ## Phase 3: T002 — Servicio de Acta de Constitución y Aprobación del Sponsor
 
