@@ -14,7 +14,7 @@ description: "Lista ordenada de tareas TDD para la spec 010-cmi-completo"
 
 ## Phase 3: T002 — CMI Completo en `CmiService` y Servicio `CmiExportService` (PDF/Excel)
 
-- [ ] T002 Escribir pruebas TDD (`CmiCompleteServiceTest`, `CmiExportServiceTest`) y ampliar `CmiService` con las 4 perspectivas BSC completas, umbrales dinámicos, tendencias EVM, ranking de salud y presupuesto BAC vs. AC; implementar `CmiExportService` (PDF y Excel coherentes con los datos en pantalla).
+- [x] T002 Escribir pruebas TDD (`CmiCompleteServiceTest`, `CmiExportServiceTest`) y ampliar `CmiService` con las 4 perspectivas BSC completas, umbrales dinámicos, tendencias EVM, ranking de salud y presupuesto BAC vs. AC; implementar `CmiExportService` (PDF y Excel coherentes con los datos en pantalla).
 
 ## Phase 4: T003 — Controladores, Rutas de Umbrales/Exportación y Pruebas Feature
 
