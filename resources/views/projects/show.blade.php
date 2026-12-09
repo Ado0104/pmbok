@@ -107,7 +107,7 @@
             <p class="mt-1 text-sm text-slate-600">
                 Gestiona el Acta de Constitución, la aprobación del sponsor y la Matriz de Poder e Interés.
             </p>
-            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <a href="{{ route('projects.initiation.charter.show', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
                     <p class="text-sm font-semibold text-blue-900">Acta de Constitución y Sponsor</p>
                     <p class="mt-1 text-xs text-slate-600">Objetivo, alcance preliminar, presupuesto y registro de conformidad.</p>
@@ -115,6 +115,14 @@
                 <a href="{{ route('projects.initiation.stakeholders.index', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
                     <p class="text-sm font-semibold text-blue-900">Interesados y Matriz Poder/Interés</p>
                     <p class="mt-1 text-xs text-slate-600">Registro de roles, cuadrantes 2×2 y estrategia de involucramiento.</p>
+                </a>
+                <a href="{{ route('projects.planning.show', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Planificación y líneas base (Gantt / BAC)</p>
+                    <p class="mt-1 text-xs text-slate-600">Enfoque, EDT/Backlog, Gantt, presupuesto, RACI, comunicaciones y calidad.</p>
+                </a>
+                <a href="{{ route('projects.planning.risks.index', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Registro de riesgos</p>
+                    <p class="mt-1 text-xs text-slate-600">Matriz de probabilidad, impacto, severidad y plan de respuesta.</p>
                 </a>
             </div>
         </section>

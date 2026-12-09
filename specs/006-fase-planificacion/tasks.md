@@ -22,4 +22,4 @@ description: "Lista ordenada de tareas TDD para la spec 006-fase-planificacion"
 
 ## Phase 5: T004 — Vistas Accesibles con Diagrama de Gantt, Seeder y Cierre
 
-- [ ] T004 Implementar vistas WCAG 2.2 AA en español (`projects/planning/show.blade.php` con diagrama de Gantt accesible + tabla equivalente y líneas base, `projects/planning/risks.blade.php`), `resources/js/planning-forms.js`, enlaces en `projects/show.blade.php`, ampliación de `PortfolioDemoSeeder`, actualización de `README.md`/`CLAUDE.md` y verificación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite).
+- [x] T004 Implementar vistas WCAG 2.2 AA en español (`projects/planning/show.blade.php` con diagrama de Gantt accesible + tabla equivalente y líneas base, `projects/planning/risks.blade.php`), `resources/js/planning-forms.js`, enlaces en `projects/show.blade.php`, ampliación de `PortfolioDemoSeeder`, actualización de `README.md`/`CLAUDE.md` y verificación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite).

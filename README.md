@@ -9,6 +9,7 @@ Aplicación web para la gestión de portafolios y proyectos de software alineada
 - **Portafolio y motor de fases (`003`):** Alta/edición de proyectos, filtros, plantillas de entregables con dominios PMBOK 7 (`/admin/fases`) y avance bloqueante por fases con aprobaciones.
 - **Fase de Inicio (`004`):** Acta de Constitución auditada, aprobación del sponsor y Matriz 2×2 de Poder e Interés sincronizada con los entregables de `Inicio`.
 - **CMI Básico (`005`):** Cuadro de Mando Integral por proyecto (`/proyectos/{project}/cmi`) y consolidado de portafolio (`/cmi/portafolio`) con semáforos, alertas y gráficas Chart.js.
+- **Fase de Planificación (`006`):** Enfoque de desarrollo, alcance EDT/Backlog, cronograma con diagrama de Gantt, presupuesto por partidas (BAC), matriz RACI, comunicaciones, calidad, riesgos con severidad calculada y líneas base congeladas (`v1`).
 
 ## Arranque rápido en local (Docker Compose)
 

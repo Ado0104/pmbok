@@ -4,12 +4,18 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Enums\BaselineStatus;
 use App\Enums\CharterStatus;
+use App\Enums\DevelopmentApproach;
 use App\Enums\PowerInterestLevel;
 use App\Enums\ProjectPhase;
 use App\Enums\ProjectStatus;
+use App\Enums\RiskStatus;
+use App\Models\BaselineVersion;
 use App\Models\Project;
 use App\Models\ProjectCharter;
+use App\Models\ProjectPlan;
+use App\Models\ProjectRisk;
 use App\Models\Stakeholder;
 use App\Models\User;
 use App\Services\AuditService;
@@ -160,6 +166,103 @@ class PortfolioDemoSeeder extends Seeder
                         'interest_level' => PowerInterestLevel::Alto,
                         'engagement_strategy' => 'Comité quincenal de seguimiento.',
                         'contact_info' => 'academica@utpl.edu.ec',
+                    ],
+                );
+            }
+
+            if ($sample['code'] === 'PRJ-002') {
+                ProjectPlan::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey()],
+                    [
+                        'development_approach' => DevelopmentApproach::Hibrido,
+                        'approach_rationale' => 'Iteraciones quincenales con hitos institucionales trimestrales.',
+                        'scope_items' => [
+                            ['code' => 'EDT-1', 'title' => 'Gestión de carga horaria docente', 'type' => 'wbs', 'parent_code' => null, 'estimated_hours' => 120, 'planned_cost' => 18000],
+                            ['code' => 'EDT-2', 'title' => 'Reportes académicos y alertas', 'type' => 'story', 'parent_code' => 'EDT-1', 'estimated_hours' => 80, 'planned_cost' => 12000],
+                        ],
+                        'schedule_activities' => [
+                            ['code' => 'ACT-1', 'name' => 'Modelado de datos académicos', 'start_date' => '2026-10-15', 'end_date' => '2026-11-10', 'dependency_code' => null, 'is_milestone' => false, 'scope_item_code' => 'EDT-1'],
+                            ['code' => 'H-1', 'name' => 'Revisión de línea base docente', 'start_date' => '2026-11-11', 'end_date' => '2026-11-11', 'dependency_code' => 'ACT-1', 'is_milestone' => true, 'scope_item_code' => 'EDT-1'],
+                        ],
+                        'budget_items' => [
+                            ['code' => 'PRE-01', 'category' => 'Ingeniería', 'description' => 'Desarrollo backend y vistas', 'planned_amount' => 36000],
+                            ['code' => 'PRE-02', 'category' => 'Calidad', 'description' => 'Pruebas automatizadas y accesibilidad', 'planned_amount' => 12000],
+                        ],
+                        'raci_entries' => [
+                            ['deliverable_or_activity' => 'EDT-1', 'role_name' => 'Líder Técnico', 'responsible_name' => $manager->name, 'raci' => 'A'],
+                        ],
+                        'communication_plans' => [
+                            ['audience' => 'Vicerrectorado', 'channel' => 'Comité mensual', 'frequency' => 'Mensual', 'owner' => $manager->name, 'content_purpose' => 'Avance frente a hitos'],
+                        ],
+                        'quality_criteria' => [
+                            ['deliverable_name' => 'Portal Docente', 'metric' => 'Cobertura de pruebas', 'acceptance_criteria' => '>= 80% y conformidad WCAG AA', 'verification_method' => 'Pipeline CI'],
+                        ],
+                        'baseline_status' => BaselineStatus::Borrador,
+                        'current_baseline_version' => 0,
+                    ],
+                );
+
+                ProjectRisk::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'code' => 'RSK-01'],
+                    [
+                        'title' => 'Cambios normativos en calendario académico',
+                        'category' => 'Alcance',
+                        'probability' => 3,
+                        'impact' => 4,
+                        'severity' => 12,
+                        'response_strategy' => 'Mitigar parametrizando reglas de calendario por período.',
+                        'owner_name' => $manager->name,
+                        'triggers' => 'Resolución del consejo académico',
+                        'status' => RiskStatus::Identificado,
+                    ],
+                );
+            }
+
+            if ($sample['code'] === 'PRJ-003') {
+                $plan3 = ProjectPlan::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey()],
+                    [
+                        'development_approach' => DevelopmentApproach::Agil,
+                        'approach_rationale' => 'Entregas continuas móviles con retrospectivas quincenales.',
+                        'scope_items' => [
+                            ['code' => 'EP-1', 'title' => 'Autenticación y perfil campus', 'type' => 'epic', 'parent_code' => null, 'estimated_hours' => 140, 'planned_cost' => 25000],
+                            ['code' => 'ST-2', 'title' => 'Notificaciones de clases y eventos', 'type' => 'story', 'parent_code' => 'EP-1', 'estimated_hours' => 160, 'planned_cost' => 40000],
+                        ],
+                        'schedule_activities' => [
+                            ['code' => 'SP-1', 'name' => 'Sprint 1 · Autenticación móvil', 'start_date' => '2026-10-05', 'end_date' => '2026-11-05', 'dependency_code' => null, 'is_milestone' => false, 'scope_item_code' => 'EP-1'],
+                            ['code' => 'SP-2', 'name' => 'Sprint 2 · Módulo notificaciones', 'start_date' => '2026-11-06', 'end_date' => '2026-12-20', 'dependency_code' => 'SP-1', 'is_milestone' => false, 'scope_item_code' => 'ST-2'],
+                        ],
+                        'budget_items' => [
+                            ['code' => 'PRE-01', 'category' => 'Desarrollo Móvil', 'description' => 'Equipo iOS/Android', 'planned_amount' => 50000],
+                            ['code' => 'PRE-02', 'category' => 'Cloud y Push', 'description' => 'Infraestructura y mensajería', 'planned_amount' => 15000],
+                        ],
+                        'raci_entries' => [
+                            ['deliverable_or_activity' => 'EP-1', 'role_name' => 'Product Owner', 'responsible_name' => $manager->name, 'raci' => 'A'],
+                        ],
+                        'communication_plans' => [
+                            ['audience' => 'Estudiantes piloto', 'channel' => 'Demo de Sprint', 'frequency' => 'Quincenal', 'owner' => $manager->name, 'content_purpose' => 'Validación de incremento'],
+                        ],
+                        'quality_criteria' => [
+                            ['deliverable_name' => 'App Campus', 'metric' => 'Tasa de fallos', 'acceptance_criteria' => '< 1% en pruebas piloto', 'verification_method' => 'Suite QA + telemetría'],
+                        ],
+                        'baseline_status' => BaselineStatus::Aprobada,
+                        'current_baseline_version' => 1,
+                        'baseline_approved_at' => $now->subDays(7)->toIso8601String(),
+                        'baseline_approved_by_id' => (string) $manager->getKey(),
+                        'baseline_approval_comment' => 'Líneas base aprobadas para Ejecución.',
+                    ],
+                );
+
+                BaselineVersion::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'version' => 1],
+                    [
+                        'reason' => 'Aprobación inicial de Planificación',
+                        'approved_by_id' => (string) $manager->getKey(),
+                        'approved_at' => $now->subDays(7)->toIso8601String(),
+                        'change_request_id' => null,
+                        'scope_snapshot' => ['development_approach' => DevelopmentApproach::Agil->value, 'items' => $plan3->scope_items ?? []],
+                        'schedule_snapshot' => ['start_date' => '2026-10-05', 'end_date' => '2026-12-20', 'total_days' => 77, 'activities' => $plan3->schedule_activities ?? []],
+                        'cost_snapshot' => ['items' => $plan3->budget_items ?? [], 'total_bac' => 65000.0],
                     ],
                 );
             }
