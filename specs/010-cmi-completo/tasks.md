@@ -18,7 +18,7 @@ description: "Lista ordenada de tareas TDD para la spec 010-cmi-completo"
 
 ## Phase 4: T003 — Controladores, Rutas de Umbrales/Exportación y Pruebas Feature
 
-- [ ] T003 Escribir pruebas Feature TDD (`CmiCompleteFeatureTest`) e implementar `KpiThresholdController`, `UpdateKpiThresholdsRequest`, métodos de exportación en `CmiController` y rutas protegidas.
+- [x] T003 Escribir pruebas Feature TDD (`CmiCompleteFeatureTest`) e implementar `KpiThresholdController`, `UpdateKpiThresholdsRequest`, métodos de exportación en `CmiController` y rutas protegidas.
 
 ## Phase 5: T004 — Vistas BSC Avanzadas, Gráficas de Tendencia, Seeder y Cierre
 

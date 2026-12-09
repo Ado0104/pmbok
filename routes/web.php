@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\KpiThresholdController;
 use App\Http\Controllers\Admin\PhaseTemplateController;
 use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\UserController;
@@ -43,7 +44,11 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::get('/proyectos', [ProjectAccessController::class, 'index'])->name('projects.index');
     Route::get('/proyectos/{project}', [ProjectAccessController::class, 'show'])->name('projects.show');
     Route::get('/proyectos/{project}/cmi', [CmiController::class, 'project'])->name('projects.cmi');
+    Route::get('/proyectos/{project}/cmi/exportar/{format}', [CmiController::class, 'exportProject'])->name('projects.cmi.export');
     Route::get('/cmi/portafolio', [CmiController::class, 'portfolio'])->name('cmi.portfolio');
+    Route::get('/cmi/portafolio/exportar/{format}', [CmiController::class, 'exportPortfolio'])->name('cmi.portfolio.export');
+    Route::get('/admin/cmi/umbrales', [KpiThresholdController::class, 'edit'])->name('admin.cmi.thresholds.edit');
+    Route::put('/admin/cmi/umbrales', [KpiThresholdController::class, 'update'])->name('admin.cmi.thresholds.update');
     Route::patch('/proyectos/{project}/entregables/{code}', [PhaseTransitionController::class, 'toggleDeliverable'])->name('projects.deliverables.toggle');
     Route::post('/proyectos/{project}/fase/solicitar', [PhaseTransitionController::class, 'requestTransition'])->name('projects.phase.request');
     Route::post('/proyectos/{project}/fase/aprobar', [PhaseTransitionController::class, 'approve'])->name('projects.phase.approve');
