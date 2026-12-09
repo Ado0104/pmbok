@@ -1,1 +1,5 @@
-// Scripts base del Gestor de Proyectos PMBOK
+import { mountCmiCharts } from './cmi-charts';
+
+document.addEventListener('DOMContentLoaded', () => {
+    mountCmiCharts();
+});

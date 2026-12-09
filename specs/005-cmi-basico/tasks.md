@@ -14,7 +14,7 @@ description: "Lista ordenada de tareas TDD para la spec 005-cmi-basico"
 
 ## Phase 3: T002 — Chart.js, Controlador y Rutas Protegidas
 
-- [ ] T002 Instalar `chart.js` y configurar `resources/js/cmi-charts.js` + `resources/js/app.js`; escribir pruebas Feature TDD (`CmiAccessTest`) e implementar `CmiController` y rutas `/proyectos/{project}/cmi` y `/cmi/portafolio`.
+- [x] T002 Instalar `chart.js` y configurar `resources/js/cmi-charts.js` + `resources/js/app.js`; escribir pruebas Feature TDD (`CmiAccessTest`) e implementar `CmiController` y rutas `/proyectos/{project}/cmi` y `/cmi/portafolio`.
 
 ## Phase 4: T003 — Vistas CMI Accesibles y Enlaces de Navegación
 

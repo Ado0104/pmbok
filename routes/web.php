@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\CmiController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Initiation\ProjectCharterController;
 use App\Http\Controllers\Initiation\StakeholderController;
@@ -32,6 +33,8 @@ Route::middleware(['auth', 'active'])->group(function (): void {
 
     Route::get('/proyectos', [ProjectAccessController::class, 'index'])->name('projects.index');
     Route::get('/proyectos/{project}', [ProjectAccessController::class, 'show'])->name('projects.show');
+    Route::get('/proyectos/{project}/cmi', [CmiController::class, 'project'])->name('projects.cmi');
+    Route::get('/cmi/portafolio', [CmiController::class, 'portfolio'])->name('cmi.portfolio');
     Route::patch('/proyectos/{project}/entregables/{code}', [PhaseTransitionController::class, 'toggleDeliverable'])->name('projects.deliverables.toggle');
     Route::post('/proyectos/{project}/fase/solicitar', [PhaseTransitionController::class, 'requestTransition'])->name('projects.phase.request');
     Route::post('/proyectos/{project}/fase/aprobar', [PhaseTransitionController::class, 'approve'])->name('projects.phase.approve');
