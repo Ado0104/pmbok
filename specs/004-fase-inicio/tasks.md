@@ -18,7 +18,7 @@ description: "Lista ordenada de tareas TDD para la spec 004-fase-inicio"
 
 ## Phase 4: T003 — Servicio de Interesados y Matriz Poder/Interés
 
-- [ ] T003 Escribir pruebas TDD (`StakeholderServiceTest`) e implementar `StakeholderService` (CRUD aislado por proyecto, agrupación en 4 cuadrantes de matriz poder/interés, sincronización `INI-INTERESADOS` y auditoría).
+- [x] T003 Escribir pruebas TDD (`StakeholderServiceTest`) e implementar `StakeholderService` (CRUD aislado por proyecto, agrupación en 4 cuadrantes de matriz poder/interés, sincronización `INI-INTERESADOS` y auditoría).
 
 ## Phase 5: T004 — Controladores, Form Requests y Vista de Acta + Sponsor
 
