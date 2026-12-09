@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\PhaseTransitionController;
 use App\Http\Controllers\ProjectAccessController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,11 @@ Route::middleware(['auth', 'active'])->group(function (): void {
 
     Route::get('/proyectos', [ProjectAccessController::class, 'index'])->name('projects.index');
     Route::get('/proyectos/{project}', [ProjectAccessController::class, 'show'])->name('projects.show');
+    Route::patch('/proyectos/{project}/entregables/{code}', [PhaseTransitionController::class, 'toggleDeliverable'])->name('projects.deliverables.toggle');
+    Route::post('/proyectos/{project}/fase/solicitar', [PhaseTransitionController::class, 'requestTransition'])->name('projects.phase.request');
+    Route::post('/proyectos/{project}/fase/aprobar', [PhaseTransitionController::class, 'approve'])->name('projects.phase.approve');
+    Route::post('/proyectos/{project}/fase/rechazar', [PhaseTransitionController::class, 'reject'])->name('projects.phase.reject');
+    Route::post('/proyectos/{project}/fase/reabrir', [PhaseTransitionController::class, 'reopen'])->name('projects.phase.reopen');
 
     Route::prefix('admin/proyectos')->name('admin.projects.')->group(function (): void {
         Route::get('/crear', [PortfolioController::class, 'create'])->name('create');

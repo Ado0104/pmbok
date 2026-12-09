@@ -33,6 +33,11 @@ class ProjectPolicy
         return $user->isSuperadmin();
     }
 
+    public function approvePhase(User $user, Project $project): bool
+    {
+        return $user->isSuperadmin();
+    }
+
     public function update(User $user, Project $project): bool
     {
         return $user->isManager() && (string) $project->manager_id === (string) $user->getKey();

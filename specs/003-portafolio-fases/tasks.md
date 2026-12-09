@@ -22,7 +22,7 @@ description: "Lista ordenada de tareas TDD para la spec 003-portafolio-fases"
 
 ## Phase 5: T004 — Motor Estricto de Fases y Aprobaciones
 
-- [ ] T004 Escribir pruebas TDD (`PhaseEngineServiceTest`, `PhaseWorkflowTest`) e implementar `PhaseEngineService` (entregables, solicitud bloqueante, aprobación, rechazo y reapertura auditada), `PhaseTransitionController`, Form Requests y `ProjectPolicy::approvePhase`.
+- [x] T004 Escribir pruebas TDD (`PhaseEngineServiceTest`, `PhaseWorkflowTest`) e implementar `PhaseEngineService` (entregables, solicitud bloqueante, aprobación, rechazo y reapertura auditada), `PhaseTransitionController`, Form Requests y `ProjectPolicy::approvePhase`.
 
 ## Phase 6: T005 — Vista Guiada de Ciclo de Vida, Demo Seeder y Cierre
 
