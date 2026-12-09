@@ -10,7 +10,7 @@ description: "Lista ordenada de tareas TDD para la spec 003-portafolio-fases"
 
 ## Phase 2: T001 — Enums PMBOK 7, Plantillas y Modelo `Project` Extendido
 
-- [ ] T001 Escribir pruebas unitarias TDD (`ProjectPhaseTest`, `PhaseTemplateTest`) e implementar enums (`ProjectPhase`, `ProjectStatus`, `PmbokDomain`), modelo `PhaseTemplate`, extensión de `Project` (filtros y subdocumentos de fase), `PhaseTemplateSeeder` e índices en `EnsureMongoIndexesCommand`.
+- [x] T001 Escribir pruebas unitarias TDD (`ProjectPhaseTest`, `PhaseTemplateTest`) e implementar enums (`ProjectPhase`, `ProjectStatus`, `PmbokDomain`), modelo `PhaseTemplate`, extensión de `Project` (filtros y subdocumentos de fase), `PhaseTemplateSeeder` e índices en `EnsureMongoIndexesCommand`.
 
 ## Phase 3: T002 — Alta, Edición y Filtros del Portafolio (`Superadmin`)
 

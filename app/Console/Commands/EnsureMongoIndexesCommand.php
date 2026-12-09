@@ -38,6 +38,10 @@ class EnsureMongoIndexesCommand extends Command
         $database->selectCollection('projects')->createIndex(['code' => 1], ['unique' => true, 'name' => 'code_unique']);
         $database->selectCollection('projects')->createIndex(['manager_id' => 1], ['name' => 'manager_id_idx']);
         $database->selectCollection('projects')->createIndex(['current_phase' => 1], ['name' => 'current_phase_idx']);
+        $database->selectCollection('projects')->createIndex(['status' => 1], ['name' => 'status_idx']);
+
+        $database->selectCollection('phase_templates')->createIndex(['phase' => 1], ['unique' => true, 'name' => 'phase_unique']);
+        $database->selectCollection('phase_templates')->createIndex(['order' => 1], ['name' => 'order_idx']);
 
         $database->selectCollection('password_reset_tokens')->createIndex(['email' => 1], ['name' => 'email_idx']);
 

@@ -18,11 +18,11 @@
             <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div class="rounded-lg bg-slate-50 p-4">
                     <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">Fase PMBOK actual</dt>
-                    <dd class="mt-1 text-sm font-medium text-slate-900">{{ ucfirst($project->current_phase) }}</dd>
+                    <dd class="mt-1 text-sm font-medium text-slate-900">{{ $project->current_phase->label() }}</dd>
                 </div>
                 <div class="rounded-lg bg-slate-50 p-4">
                     <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">Estado</dt>
-                    <dd class="mt-1 text-sm font-medium text-slate-900">{{ ucfirst($project->status) }}</dd>
+                    <dd class="mt-1 text-sm font-medium text-slate-900">{{ $project->status->label() }}</dd>
                 </div>
                 <div class="rounded-lg bg-slate-50 p-4">
                     <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">Descripción</dt>

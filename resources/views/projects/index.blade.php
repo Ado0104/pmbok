@@ -39,8 +39,8 @@
                             <tr>
                                 <td class="px-4 py-3 font-mono text-xs font-semibold text-slate-800">{{ $project->code }}</td>
                                 <td class="px-4 py-3 font-medium text-slate-900">{{ $project->name }}</td>
-                                <td class="px-4 py-3 text-slate-700">{{ ucfirst($project->current_phase) }}</td>
-                                <td class="px-4 py-3 text-slate-700">{{ ucfirst($project->status) }}</td>
+                                <td class="px-4 py-3 text-slate-700">{{ $project->current_phase->label() }}</td>
+                                <td class="px-4 py-3 text-slate-700">{{ $project->status->label() }}</td>
                                 <td class="px-4 py-3 text-right">
                                     <a href="{{ route('projects.show', $project) }}" class="font-medium text-blue-800 underline hover:text-blue-900">
                                         Abrir proyecto
