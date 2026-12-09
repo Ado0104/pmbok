@@ -9,6 +9,9 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\CmiController;
+use App\Http\Controllers\Execution\ExecutionDeliverableController;
+use App\Http\Controllers\Execution\IncidentController;
+use App\Http\Controllers\Execution\KanbanTaskController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Initiation\ProjectCharterController;
 use App\Http\Controllers\Initiation\StakeholderController;
@@ -62,6 +65,21 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('/proyectos/{project}/planificacion/riesgos', [RiskController::class, 'store'])->name('projects.planning.risks.store');
     Route::put('/proyectos/{project}/planificacion/riesgos/{risk}', [RiskController::class, 'update'])->name('projects.planning.risks.update');
     Route::delete('/proyectos/{project}/planificacion/riesgos/{risk}', [RiskController::class, 'destroy'])->name('projects.planning.risks.destroy');
+
+    Route::get('/proyectos/{project}/ejecucion/kanban', [KanbanTaskController::class, 'index'])->name('projects.execution.kanban.index');
+    Route::post('/proyectos/{project}/ejecucion/kanban', [KanbanTaskController::class, 'store'])->name('projects.execution.kanban.store');
+    Route::patch('/proyectos/{project}/ejecucion/kanban/{task}', [KanbanTaskController::class, 'update'])->name('projects.execution.kanban.update');
+    Route::post('/proyectos/{project}/ejecucion/kanban/{task}/registros', [KanbanTaskController::class, 'logWork'])->name('projects.execution.kanban.log-work');
+    Route::delete('/proyectos/{project}/ejecucion/kanban/{task}', [KanbanTaskController::class, 'destroy'])->name('projects.execution.kanban.destroy');
+
+    Route::get('/proyectos/{project}/ejecucion/incidentes', [IncidentController::class, 'index'])->name('projects.execution.incidents.index');
+    Route::post('/proyectos/{project}/ejecucion/incidentes', [IncidentController::class, 'store'])->name('projects.execution.incidents.store');
+    Route::put('/proyectos/{project}/ejecucion/incidentes/{incident}', [IncidentController::class, 'update'])->name('projects.execution.incidents.update');
+
+    Route::get('/proyectos/{project}/ejecucion/entregables', [ExecutionDeliverableController::class, 'index'])->name('projects.execution.deliverables.index');
+    Route::post('/proyectos/{project}/ejecucion/entregables', [ExecutionDeliverableController::class, 'store'])->name('projects.execution.deliverables.store');
+    Route::post('/proyectos/{project}/ejecucion/entregables/{deliverable}/presentar', [ExecutionDeliverableController::class, 'submit'])->name('projects.execution.deliverables.submit');
+    Route::post('/proyectos/{project}/ejecucion/entregables/{deliverable}/decidir', [ExecutionDeliverableController::class, 'decide'])->name('projects.execution.deliverables.decide');
 
     Route::prefix('admin/proyectos')->name('admin.projects.')->group(function (): void {
         Route::get('/crear', [PortfolioController::class, 'create'])->name('create');
