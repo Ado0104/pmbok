@@ -41,6 +41,29 @@
                 'plugins' => ['legend' => ['position' => 'bottom']],
             ],
         ];
+
+        $budgetChart = [
+            'type' => 'bar',
+            'data' => [
+                'labels' => array_map(static fn (array $item): string => $item['project']->code, $portfolio['ranking']),
+                'datasets' => [
+                    [
+                        'label' => 'Presupuesto BAC ($)',
+                        'data' => array_map(static fn (array $item): float => (float) $item['financials']['bac'], $portfolio['ranking']),
+                        'backgroundColor' => '#1d4ed8',
+                    ],
+                    [
+                        'label' => 'Costo Real AC ($)',
+                        'data' => array_map(static fn (array $item): float => (float) $item['financials']['ac'], $portfolio['ranking']),
+                        'backgroundColor' => '#d97706',
+                    ],
+                ],
+            ],
+            'options' => [
+                'responsive' => true,
+                'scales' => ['y' => ['beginAtZero' => true]],
+            ],
+        ];
     @endphp
 
     <div class="space-y-6">
@@ -50,12 +73,23 @@
                     Cuadro de Mando Integral del Portafolio
                 </h1>
                 <p class="mt-1 text-sm text-slate-600">
-                    Resumen gerencial PMO del estado, distribución y alertas de todos los proyectos.
+                    Resumen gerencial PMO con ranking de salud, presupuesto BAC frente a ejecutado y exportación.
                 </p>
             </div>
-            <a href="{{ route('projects.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
-                Ver listado de portafolio
-            </a>
+            <div class="flex flex-wrap gap-2">
+                <a href="{{ route('cmi.portfolio.export', 'pdf') }}" class="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs font-semibold text-red-900 hover:bg-red-100">
+                    Exportar PDF
+                </a>
+                <a href="{{ route('cmi.portfolio.export', 'excel') }}" class="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-100">
+                    Exportar Excel
+                </a>
+                <a href="{{ route('admin.cmi.thresholds.edit') }}" class="rounded-lg border border-blue-300 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-900 hover:bg-blue-100">
+                    Configurar umbrales KPI
+                </a>
+                <a href="{{ route('projects.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50">
+                    Ver listado de portafolio
+                </a>
+            </div>
         </div>
 
         <section aria-labelledby="titulo-totales" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -70,9 +104,11 @@
             </div>
 
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Presupuesto preliminar total</p>
-                <p class="mt-2 text-2xl font-bold text-slate-900">${{ number_format($portfolio['totals']['total_budget_preliminary'], 2) }}</p>
-                <p class="mt-1 text-xs text-slate-600">Consolidado de proyectos registrados</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Presupuesto BAC vs. Ejecutado (AC)</p>
+                <p class="mt-2 text-lg font-bold text-slate-900">
+                    ${{ number_format($portfolio['totals']['total_ac'], 2) }} / ${{ number_format($portfolio['totals']['total_bac'], 2) }}
+                </p>
+                <p class="mt-1 text-xs text-slate-600">Ejecución acumulada: {{ $portfolio['totals']['budget_execution_percent'] }}%</p>
             </div>
 
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -99,7 +135,7 @@
                 </a>
             </div>
         @else
-            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <section aria-labelledby="titulo-dist-fase" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                     <h2 id="titulo-dist-fase" class="text-base font-semibold text-slate-900">Distribución por fase PMBOK 7</h2>
                     <div class="mt-4">
@@ -113,7 +149,57 @@
                         <canvas aria-label="Gráfica de salud del portafolio en verde, amarillo y rojo" role="img" data-chart='@json($signalChart)'></canvas>
                     </div>
                 </section>
+
+                <section aria-labelledby="titulo-presupuesto-ejecutado" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <h2 id="titulo-presupuesto-ejecutado" class="text-base font-semibold text-slate-900">Presupuesto BAC vs. Ejecutado</h2>
+                    <div class="mt-4">
+                        <canvas aria-label="Gráfica comparativa de presupuesto planificado frente a ejecutado" role="img" data-chart='@json($budgetChart)'></canvas>
+                    </div>
+                </section>
             </div>
+
+            <section aria-labelledby="titulo-ranking" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h2 id="titulo-ranking" class="text-base font-semibold text-slate-900">Ranking de salud del portafolio</h2>
+                <div class="mt-4 overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+                        <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-700">
+                            <tr>
+                                <th scope="col" class="px-3 py-2">#</th>
+                                <th scope="col" class="px-3 py-2">Proyecto</th>
+                                <th scope="col" class="px-3 py-2">Fase</th>
+                                <th scope="col" class="px-3 py-2">Puntaje</th>
+                                <th scope="col" class="px-3 py-2">Semáforo</th>
+                                <th scope="col" class="px-3 py-2">BAC / AC</th>
+                                <th scope="col" class="px-3 py-2 text-right">CMI</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            @foreach ($portfolio['ranking'] as $index => $item)
+                                <tr>
+                                    <td class="px-3 py-2 font-bold text-slate-800">{{ $index + 1 }}</td>
+                                    <td class="px-3 py-2">
+                                        <span class="font-mono text-xs text-slate-600">{{ $item['project']->code }}</span>
+                                        <p class="font-medium text-slate-900">{{ $item['project']->name }}</p>
+                                    </td>
+                                    <td class="px-3 py-2 text-xs text-slate-700">{{ $item['phase_label'] }}</td>
+                                    <td class="px-3 py-2 text-xs font-bold text-slate-900">{{ $item['health_score'] }}/100</td>
+                                    <td class="px-3 py-2 text-xs">
+                                        <span class="inline-flex rounded-full border px-2 py-0.5 font-semibold {{ $item['signal']->badgeClasses() }}">
+                                            {{ $item['signal']->label() }}
+                                        </span>
+                                    </td>
+                                    <td class="px-3 py-2 text-xs text-slate-700">
+                                        ${{ number_format($item['financials']['bac'], 2) }} / ${{ number_format($item['financials']['ac'], 2) }}
+                                    </td>
+                                    <td class="px-3 py-2 text-right text-xs">
+                                        <a href="{{ route('projects.cmi', $item['project']) }}" class="font-semibold text-blue-800 underline hover:text-blue-900">Ver CMI</a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
             <section aria-labelledby="titulo-alertas" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 id="titulo-alertas" class="text-base font-semibold text-slate-900">Proyectos con alertas</h2>
@@ -180,46 +266,6 @@
                                     <td class="px-3 py-2 text-emerald-800 font-semibold">{{ $row['verde'] }}</td>
                                     <td class="px-3 py-2 text-amber-900 font-semibold">{{ $row['amarillo'] }}</td>
                                     <td class="px-3 py-2 text-red-800 font-semibold">{{ $row['rojo'] }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section aria-labelledby="titulo-todos-proyectos" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 id="titulo-todos-proyectos" class="text-base font-semibold text-slate-900">Todos los proyectos del portafolio</h2>
-                <div class="mt-4 overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
-                        <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-700">
-                            <tr>
-                                <th scope="col" class="px-3 py-2">Código</th>
-                                <th scope="col" class="px-3 py-2">Proyecto</th>
-                                <th scope="col" class="px-3 py-2">Fase</th>
-                                <th scope="col" class="px-3 py-2">Días</th>
-                                <th scope="col" class="px-3 py-2">Entregables</th>
-                                <th scope="col" class="px-3 py-2">Salud</th>
-                                <th scope="col" class="px-3 py-2 text-right">Cuadro de Mando</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200">
-                            @foreach ($portfolio['projects'] as $item)
-                                <tr>
-                                    <td class="px-3 py-2 font-mono text-xs text-slate-700">{{ $item['project']->code }}</td>
-                                    <td class="px-3 py-2 font-medium text-slate-900">{{ $item['project']->name }}</td>
-                                    <td class="px-3 py-2 text-xs text-slate-700">{{ $item['phase_label'] }}</td>
-                                    <td class="px-3 py-2 text-xs text-slate-700">{{ $item['days_in_phase'] }}</td>
-                                    <td class="px-3 py-2 text-xs text-slate-700">{{ $item['deliverables']['completion_percent'] }}%</td>
-                                    <td class="px-3 py-2 text-xs">
-                                        <span class="inline-flex rounded-full border px-2 py-0.5 font-semibold {{ $item['signal']->badgeClasses() }}">
-                                            {{ $item['signal']->shortLabel() }}
-                                        </span>
-                                    </td>
-                                    <td class="px-3 py-2 text-right text-xs">
-                                        <a href="{{ route('projects.cmi', $item['project']) }}" class="font-semibold text-blue-800 underline hover:text-blue-900">
-                                            Abrir CMI
-                                        </a>
-                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

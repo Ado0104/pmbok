@@ -14,6 +14,7 @@ Proyecto académico (UTPL) de gestión de proyectos. **Iteración 1 (Specs `001`
 - **Spec `007-fase-ejecucion`:** tablero Kanban con horas y costos reales `AC` (`ExecutionTaskService`), incidentes por prioridad/origen (`IncidentService`) y aceptación de entregables ante el cliente con retorno automático a trabajo si se rechazan (`ExecutionDeliverableService`).
 - **Spec `008-seguimiento-control`:** cálculo EVM completo (`PV`, `EV`, `AC`, `CV`, `SV`, `CPI`, `SPI`, `EAC`, `ETC`, `VAC`) en `EvmService`, solicitudes de cambio con versionado de `BaselineVersion` (`ChangeRequestService`) y lecciones aprendidas (`LessonLearnedService`).
 - **Spec `009-fase-cierre`:** validación estricta de cierre sin entregables ni cambios pendientes, informe comparativo contra líneas base, archivo en solo lectura y repositorio organizacional de lecciones (`/lecciones-aprendidas`) vía `ProjectClosureService`.
+- **Spec `010-cmi-completo`:** Balanced Scorecard completo de 4 perspectivas, umbrales configurables (`KpiThresholdService`), tendencias EVM en `Chart.js`, ranking de salud, presupuesto BAC vs. AC y exportación a PDF y Excel (`.xlsx`) en `CmiExportService`.
 - Especificaciones SDD gestionadas con Spec Kit en `.specify/` y `specs/`.
 
 ## Comandos principales (dentro de Docker Compose)

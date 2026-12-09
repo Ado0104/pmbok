@@ -22,4 +22,4 @@ description: "Lista ordenada de tareas TDD para la spec 010-cmi-completo"
 
 ## Phase 5: T004 — Vistas BSC Avanzadas, Gráficas de Tendencia, Seeder y Cierre
 
-- [ ] T004 Actualizar `cmi/project.blade.php`, `cmi/portfolio.blade.php` y `layouts/app.blade.php`, crear `admin/cmi/thresholds.blade.php`, validar Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite.
+- [x] T004 Actualizar `cmi/project.blade.php`, `cmi/portfolio.blade.php` y `layouts/app.blade.php`, crear `admin/cmi/thresholds.blade.php`, validar Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite.

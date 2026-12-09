@@ -37,6 +37,7 @@
 
                     @if (auth()->user()->isSuperadmin())
                         <a href="{{ route('cmi.portfolio') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">CMI Portafolio</a>
+                        <a href="{{ route('admin.cmi.thresholds.edit') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">Umbrales CMI</a>
                         <a href="{{ route('admin.phases.index') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">Fases PMBOK</a>
                         <a href="{{ route('admin.users.index') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">Usuarios</a>
                         <a href="{{ route('admin.audit.index') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">Auditoría</a>
