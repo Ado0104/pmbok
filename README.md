@@ -14,6 +14,7 @@ Aplicación web para la gestión de portafolios y proyectos de software alineada
 - **Seguimiento, control y cambios (`008`):** Motor de Valor Ganado (EVM), control de cambios con versionado de líneas base y registro de lecciones aprendidas.
 - **Fase de Cierre (`009`):** Validación previa de entregables/cambios, informe comparativo final, archivado en solo lectura y repositorio de lecciones (`/lecciones-aprendidas`).
 - **CMI Completo (`010`):** Cuadro de Mando Integral de 4 perspectivas con umbrales configurables por Superadmin (`/admin/cmi/umbrales`), tendencias EVM, ranking de salud, BAC vs. AC y exportación a PDF y Excel (`.xlsx`).
+- **Observabilidad (`011`):** Endpoint `/metrics` Prometheus, prueba de carga CI, comentario automático con latencia p95/RPS/errores/memoria, alertas y dashboards Grafana preprovisionados.
 
 ## Arranque rápido en local (Docker Compose)
 

@@ -18,4 +18,4 @@ description: "Lista ordenada de tareas TDD para la spec 011-observabilidad"
 
 ## Phase 4: T003 — Entorno Efímero, Prueba de Carga, CI/CD PR & Main y Cierre
 
-- [ ] T003 Crear `scripts/load-test.php`, ampliar `.github/workflows/ci-pr.yml` con entorno efímero, métricas y comentario actualizado en PR, añadir `.github/workflows/deploy-main.yml`, actualizar `README.md`/`CLAUDE.md` y validar Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite.
+- [x] T003 Crear `scripts/load-test.php`, ampliar `.github/workflows/ci-pr.yml` con entorno efímero, métricas y comentario actualizado en PR, añadir `.github/workflows/deploy-main.yml`, actualizar `README.md`/`CLAUDE.md` y validar Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite.

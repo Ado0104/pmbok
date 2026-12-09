@@ -149,10 +149,61 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ steps.meta.outputs.host_url }}
 
+  observability:
+    name: 3b. Entorno efímero, carga y Prometheus
+    runs-on: ubuntu-latest
+    needs: tests
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.4 con MongoDB
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mongodb, zip
+
+      - name: Instalar dependencias PHP y Node
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci && npm run build
+          cp .env.example .env
+
+      - name: Levantar entorno efímero y ejecutar prueba de carga
+        env:
+          APP_KEY: base64:Q2lUZXN0S2V5U2VndXJhMTIzNDU2Nzg5MDEyMzQ1Njc=
+          MONGODB_URI: mongodb://127.0.0.1:27017
+          MONGODB_DATABASE: pmbok_gestor_ci
+        run: |
+          php artisan mongodb:ensure-indexes
+          php artisan serve --host=127.0.0.1 --port=8000 > /tmp/server.log 2>&1 &
+          SERVER_PID=$!
+          sleep 3
+          php scripts/load-test.php http://127.0.0.1:8000 50
+          kill $SERVER_PID || true
+
+      - name: Publicar métricas de observabilidad
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-observability
+          path: build/logs/observability-summary.json
+          if-no-files-found: warn
+
   pr-comment:
     name: 4. Comentario automático en PR
     runs-on: ubuntu-latest
-    needs: [static-analysis, tests, sonarqube]
+    needs: [static-analysis, tests, sonarqube, observability]
     if: always() && github.event_name == 'pull_request'
     steps:
       - name: Descargar reportes si existen
@@ -162,12 +213,20 @@ jobs:
           name: ci-test-reports
           path: build/logs
 
+      - name: Descargar métricas de observabilidad si existen
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ci-observability
+          path: build/logs
+
       - name: Publicar o actualizar resumen en el Pull Request
         uses: actions/github-script@v7
         env:
           STATIC_RESULT: ${{ needs.static-analysis.result }}
           TESTS_RESULT: ${{ needs.tests.result }}
           SONAR_RESULT: ${{ needs.sonarqube.result }}
+          OBS_RESULT: ${{ needs.observability.result }}
           GATE_STATUS: ${{ needs.sonarqube.outputs.gate_status }}
           SONAR_URL: ${{ needs.sonarqube.outputs.sonar_url }}
         with:
@@ -179,20 +238,31 @@ jobs:
               tests: { total: 0, passed: 0, failures: 0, errors: 0, skipped: 0 },
               coverage: { global_percent: 'N/D', critical_percent: 'N/D', threshold_percent: 80 }
             };
+            let obs = {
+              p95_ms: 'N/D',
+              error_rate_percent: 'N/D',
+              rps: 'N/D',
+              memory_mb: 'N/D',
+              dashboard_path: 'monitoring/grafana/dashboards/pmbok-observability.json'
+            };
 
             if (fs.existsSync('build/logs/ci-summary.json')) {
               summary = JSON.parse(fs.readFileSync('build/logs/ci-summary.json', 'utf8'));
+            }
+            if (fs.existsSync('build/logs/observability-summary.json')) {
+              obs = JSON.parse(fs.readFileSync('build/logs/observability-summary.json', 'utf8'));
             }
 
             const staticResult = process.env.STATIC_RESULT || 'skipped';
             const testsResult = process.env.TESTS_RESULT || 'skipped';
             const sonarResult = process.env.SONAR_RESULT || 'skipped';
+            const obsResult = process.env.OBS_RESULT || 'skipped';
             const gateStatus = process.env.GATE_STATUS || (sonarResult === 'success' ? 'PASSED' : 'FAILED / PENDIENTE');
             const sonarUrl = process.env.SONAR_URL || 'https://sonarcloud.io/dashboard?id=Ado0104_pmbok';
 
             const body = [
               marker,
-              '## Resumen automático de calidad (CI/CD)',
+              '## Resumen automático de calidad y observabilidad (CI/CD)',
               '',
               '| Etapa | Estado | Detalle |',
               '|---|---|---|',
@@ -200,8 +270,9 @@ jobs:
               `| Tests y cobertura | \`${testsResult}\` | ${summary.tests.passed}/${summary.tests.total} aprobadas (fallos: ${summary.tests.failures}, errores: ${summary.tests.errors}) |`,
               `| Cobertura global / Services & Policies | \`${summary.coverage.global_percent}%\` / \`${summary.coverage.critical_percent}%\` | Mínimo requerido en Services/Policies: ${summary.coverage.threshold_percent}% |`,
               `| SonarQube Quality Gate | \`${gateStatus}\` (${sonarResult}) | [Ver detalle en SonarQube](${sonarUrl}) |`,
+              `| Monitoreo Prometheus & Carga | \`${obsResult}\` | p95: \`${obs.p95_ms} ms\` · Errores: \`${obs.error_rate_percent}%\` · RPS: \`${obs.rps}\` · Mem: \`${obs.memory_mb} MB\` |`,
               '',
-              '> Nota: las métricas de Prometheus y el panel de Grafana en entorno efímero se incorporarán en la spec `011-observabilidad`.',
+              `Panel Grafana versionado: [\`${obs.dashboard_path}\`](../blob/${context.payload.pull_request?.head?.ref || 'main'}/${obs.dashboard_path})`,
             ].join('\n');
 
             const { owner, repo } = context.repo;
