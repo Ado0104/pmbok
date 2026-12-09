@@ -10,7 +10,7 @@ description: "Lista ordenada de tareas TDD para la spec 007-fase-ejecucion"
 
 ## Phase 2: T001 — Enums, Modelos MongoDB e Índices de Ejecución
 
-- [ ] T001 Escribir pruebas unitarias TDD (`ExecutionModelsTest`) e implementar enums (`TaskStatus`, `IncidentPriority`, `IncidentStatus`, `IncidentOrigin`, `DeliverableAcceptanceStatus`), modelos (`ExecutionTask`, `ProjectIncident`, `ExecutionDeliverable`), índices en `EnsureMongoIndexesCommand` y limpieza en `RefreshesMongoDatabase`.
+- [x] T001 Escribir pruebas unitarias TDD (`ExecutionModelsTest`) e implementar enums (`TaskStatus`, `IncidentPriority`, `IncidentStatus`, `IncidentOrigin`, `DeliverableAcceptanceStatus`), modelos (`ExecutionTask`, `ProjectIncident`, `ExecutionDeliverable`), índices en `EnsureMongoIndexesCommand` y limpieza en `RefreshesMongoDatabase`.
 
 ## Phase 3: T002 — Servicios de Kanban/AC, Incidentes y Entregables
 

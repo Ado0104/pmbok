@@ -53,6 +53,12 @@ class EnsureMongoIndexesCommand extends Command
         $database->selectCollection('project_risks')->createIndex(['project_id' => 1, 'severity' => -1], ['name' => 'risk_project_severity_idx']);
         $database->selectCollection('project_risks')->createIndex(['project_id' => 1, 'code' => 1], ['unique' => true, 'name' => 'risk_project_code_unique']);
 
+        $database->selectCollection('execution_tasks')->createIndex(['project_id' => 1, 'status' => 1], ['name' => 'exec_task_project_status_idx']);
+        $database->selectCollection('execution_tasks')->createIndex(['project_id' => 1, 'code' => 1], ['unique' => true, 'name' => 'exec_task_project_code_unique']);
+        $database->selectCollection('project_incidents')->createIndex(['project_id' => 1, 'status' => 1], ['name' => 'incident_project_status_idx']);
+        $database->selectCollection('project_incidents')->createIndex(['project_id' => 1, 'code' => 1], ['unique' => true, 'name' => 'incident_project_code_unique']);
+        $database->selectCollection('execution_deliverables')->createIndex(['project_id' => 1, 'code' => 1], ['unique' => true, 'name' => 'exec_deliverable_project_code_unique']);
+
         $database->selectCollection('password_reset_tokens')->createIndex(['email' => 1], ['name' => 'email_idx']);
 
         $this->info('Índices de MongoDB verificados correctamente.');
