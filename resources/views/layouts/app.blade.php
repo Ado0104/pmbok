@@ -35,6 +35,7 @@
                     <a href="{{ route('projects.index') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">Proyectos</a>
 
                     @if (auth()->user()->isSuperadmin())
+                        <a href="{{ route('admin.phases.index') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">Fases PMBOK</a>
                         <a href="{{ route('admin.users.index') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">Usuarios</a>
                         <a href="{{ route('admin.audit.index') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">Auditoría</a>
                     @endif

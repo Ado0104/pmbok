@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Proyecto académico (UTPL) de gestión de proyectos. Implementación en progreso sobre la rama `iteracion-1-mvp`:
 - **Spec `001-base-y-ci`:** esqueleto Laravel 12 MVC con MongoDB (`mongodb/laravel-mongodb`), Blade + Tailwind CSS v4, `HealthCheckService` (`/`, `/health`), Docker Compose y pipeline CI en `.github/workflows/ci-pr.yml`.
 - **Spec `002-usuarios-roles`:** autenticación, recuperación de contraseña, roles `Superadmin` y `Administrador`, gestión de usuarios, aislamiento por proyecto (`ProjectPolicy`) y bitácora de auditoría (`AuditService` / `/auditoria`).
+- **Spec `003-portafolio-fases`:** CRUD de portafolio y asignación de gerentes (`PortfolioService`), plantillas configurables de entregables con dominios PMBOK 7 (`PhaseTemplateService`), motor estricto de 5 fases y aprobaciones (`PhaseEngineService`) y vista guiada de ciclo de vida.
 - Especificaciones SDD gestionadas con Spec Kit en `.specify/` y `specs/`.
 
 ## Comandos principales (dentro de Docker Compose)

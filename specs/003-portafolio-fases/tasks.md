@@ -26,4 +26,4 @@ description: "Lista ordenada de tareas TDD para la spec 003-portafolio-fases"
 
 ## Phase 6: T005 — Vista Guiada de Ciclo de Vida, Demo Seeder y Cierre
 
-- [ ] T005 Actualizar `projects/show.blade.php` con el stepper visual de 5 fases, requisitos pendientes e historial de aprobaciones; actualizar navegación en `layouts/app.blade.php`, crear `PortfolioDemoSeeder`, actualizar `README.md`/`CLAUDE.md` y validar Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite.
+- [x] T005 Actualizar `projects/show.blade.php` con el stepper visual de 5 fases, requisitos pendientes e historial de aprobaciones; actualizar navegación en `layouts/app.blade.php`, crear `PortfolioDemoSeeder`, actualizar `README.md`/`CLAUDE.md` y validar Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite.

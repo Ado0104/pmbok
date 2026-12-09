@@ -127,5 +127,14 @@ class PhaseWorkflowTest extends TestCase
 
         $this->project->refresh();
         $this->assertSame(ProjectPhase::Inicio, $this->project->current_phase);
+
+        // La vista guiada muestra las 5 fases, requisitos pendientes e historial
+        $this->actingAs($this->managerA)
+            ->get("/proyectos/{$this->project->getKey()}")
+            ->assertStatus(200)
+            ->assertSee('Progreso del ciclo de vida')
+            ->assertSee('Historial de aprobaciones y transiciones')
+            ->assertSee('Aprobado por PMO')
+            ->assertSee('Ajustar acta');
     }
 }
