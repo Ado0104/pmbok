@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Enums\BaselineStatus;
+use App\Enums\ChangeRequestStatus;
 use App\Enums\CharterStatus;
 use App\Enums\DeliverableAcceptanceStatus;
 use App\Enums\DevelopmentApproach;
+use App\Enums\HealthSignal;
 use App\Enums\IncidentOrigin;
 use App\Enums\IncidentPriority;
 use App\Enums\IncidentStatus;
@@ -17,8 +19,11 @@ use App\Enums\ProjectStatus;
 use App\Enums\RiskStatus;
 use App\Enums\TaskStatus;
 use App\Models\BaselineVersion;
+use App\Models\ChangeRequest;
+use App\Models\EvmSnapshot;
 use App\Models\ExecutionDeliverable;
 use App\Models\ExecutionTask;
+use App\Models\LessonLearned;
 use App\Models\Project;
 use App\Models\ProjectCharter;
 use App\Models\ProjectIncident;
@@ -334,6 +339,72 @@ class PortfolioDemoSeeder extends Seeder
                         'review_history' => [
                             ['action' => 'aceptado', 'actor_name' => $manager->name, 'client_name' => 'Dirección de Tecnologías UTPL', 'comment' => 'Validado en piloto.', 'recorded_at' => $now->subDays(2)->toIso8601String()],
                         ],
+                    ],
+                );
+            }
+
+            if ($sample['code'] === 'PRJ-004') {
+                BaselineVersion::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'version' => 1],
+                    [
+                        'reason' => 'Línea base inicial analítica',
+                        'approved_by_id' => (string) $manager->getKey(),
+                        'approved_at' => $now->subDays(40)->toIso8601String(),
+                        'scope_snapshot' => ['items' => [['code' => 'EDT-1', 'title' => 'ETL Académico']]],
+                        'schedule_snapshot' => ['total_days' => 90],
+                        'cost_snapshot' => ['total_bac' => 41000.0],
+                    ],
+                );
+
+                EvmSnapshot::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'cutoff_date' => $now->toDateString()],
+                    [
+                        'baseline_version' => 1,
+                        'bac' => 41000.0,
+                        'planned_percent' => 70.0,
+                        'earned_percent' => 52.0,
+                        'pv' => 28700.0,
+                        'ev' => 21320.0,
+                        'ac' => 27500.0,
+                        'cv' => -6180.0,
+                        'sv' => -7380.0,
+                        'cpi' => 0.7753,
+                        'spi' => 0.7429,
+                        'eac' => 52882.75,
+                        'etc' => 25382.75,
+                        'vac' => -11882.75,
+                        'cost_signal' => HealthSignal::Rojo,
+                        'schedule_signal' => HealthSignal::Rojo,
+                        'overall_signal' => HealthSignal::Rojo,
+                        'notes' => 'Desviación crítica de costo y cronograma por bloqueo ETL.',
+                        'recorded_by_id' => (string) $manager->getKey(),
+                    ],
+                );
+
+                ChangeRequest::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'code' => 'SC-01'],
+                    [
+                        'title' => 'Reajuste de alcance ETL de cohortes',
+                        'description' => 'Priorizar indicadores obligatorios de deserción antes de reportes históricos.',
+                        'justification' => 'Recuperar SPI y controlar EAC.',
+                        'impact_scope' => 'Reordenamiento de fase 2 ETL',
+                        'impact_schedule_days' => 12,
+                        'impact_cost' => 3500.0,
+                        'status' => ChangeRequestStatus::Pendiente,
+                        'requested_by_id' => (string) $manager->getKey(),
+                        'requested_by_name' => $manager->name,
+                    ],
+                );
+
+                LessonLearned::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'category' => 'Integración de datos'],
+                    [
+                        'phase' => ProjectPhase::SeguimientoControl->value,
+                        'situation' => 'Esquemas heterogéneos retrasaron el ETL inicial.',
+                        'lesson' => 'Validar contratos de datos desde Planificación.',
+                        'recommendation' => 'Incorporar pruebas de contrato automatizadas.',
+                        'author_name' => $manager->name,
+                        'recorded_by_id' => (string) $manager->getKey(),
                     ],
                 );
             }

@@ -136,6 +136,18 @@
                     <p class="text-sm font-semibold text-blue-900">Entregables al cliente</p>
                     <p class="mt-1 text-xs text-slate-600">Presentación formal y registro de aceptación o rechazo.</p>
                 </a>
+                <a href="{{ route('projects.monitoring.evm.index', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Valor Ganado (EVM)</p>
+                    <p class="mt-1 text-xs text-slate-600">PV, EV, AC, CPI, SPI, EAC y semáforos de corte.</p>
+                </a>
+                <a href="{{ route('projects.monitoring.changes.index', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Control de cambios</p>
+                    <p class="mt-1 text-xs text-slate-600">Solicitudes con impacto y versionado de líneas base.</p>
+                </a>
+                <a href="{{ route('projects.monitoring.lessons.index', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Lecciones aprendidas</p>
+                    <p class="mt-1 text-xs text-slate-600">Aprendizajes y recomendaciones registradas en curso.</p>
+                </a>
             </div>
         </section>
 

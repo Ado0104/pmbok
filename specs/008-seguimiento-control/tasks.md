@@ -22,4 +22,4 @@ description: "Lista ordenada de tareas TDD para la spec 008-seguimiento-control"
 
 ## Phase 5: T004 — Vistas EVM/Cambios/Lecciones, Demo Seeder y Cierre
 
-- [ ] T004 Implementar vistas WCAG 2.2 AA en español (`projects/monitoring/{evm,changes,lessons}.blade.php`), enlaces en `projects/show.blade.php`, datos demo en `PortfolioDemoSeeder`, actualización de `README.md`/`CLAUDE.md` y verificación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite).
+- [x] T004 Implementar vistas WCAG 2.2 AA en español (`projects/monitoring/{evm,changes,lessons}.blade.php`), enlaces en `projects/show.blade.php`, datos demo en `PortfolioDemoSeeder`, actualización de `README.md`/`CLAUDE.md` y verificación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite).

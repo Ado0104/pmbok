@@ -12,6 +12,7 @@ Proyecto académico (UTPL) de gestión de proyectos. **Iteración 1 (Specs `001`
 - **Spec `005-cmi-basico`:** CMI básico de proyecto y de portafolio (`CmiService`, `CmiPolicy`, `CmiController`) con semáforos por umbrales por defecto y gráficas `Chart.js`.
 - **Spec `006-fase-planificacion`:** enfoque (`predictivo`/`agil`/`hibrido`), alcance EDT/Backlog, cronograma con diagrama de Gantt, presupuesto por partidas (BAC), matriz RACI, comunicaciones, calidad, registro de riesgos con severidad (`RiskService`) y congelación inmutable de líneas base `v1` (`PlanningService`, `BaselineVersion`).
 - **Spec `007-fase-ejecucion`:** tablero Kanban con horas y costos reales `AC` (`ExecutionTaskService`), incidentes por prioridad/origen (`IncidentService`) y aceptación de entregables ante el cliente con retorno automático a trabajo si se rechazan (`ExecutionDeliverableService`).
+- **Spec `008-seguimiento-control`:** cálculo EVM completo (`PV`, `EV`, `AC`, `CV`, `SV`, `CPI`, `SPI`, `EAC`, `ETC`, `VAC`) en `EvmService`, solicitudes de cambio con versionado de `BaselineVersion` (`ChangeRequestService`) y lecciones aprendidas (`LessonLearnedService`).
 - Especificaciones SDD gestionadas con Spec Kit en `.specify/` y `specs/`.
 
 ## Comandos principales (dentro de Docker Compose)

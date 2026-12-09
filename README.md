@@ -11,6 +11,7 @@ Aplicación web para la gestión de portafolios y proyectos de software alineada
 - **CMI Básico (`005`):** Cuadro de Mando Integral por proyecto (`/proyectos/{project}/cmi`) y consolidado de portafolio (`/cmi/portafolio`) con semáforos, alertas y gráficas Chart.js.
 - **Fase de Planificación (`006`):** Enfoque de desarrollo, alcance EDT/Backlog, cronograma con diagrama de Gantt, presupuesto por partidas (BAC), matriz RACI, comunicaciones, calidad, riesgos con severidad calculada y líneas base congeladas (`v1`).
 - **Fase de Ejecución (`007`):** Tablero Kanban, registro real de horas y costos (`AC`), gestión de incidentes y aceptación o rechazo de entregables ante el cliente.
+- **Seguimiento, control y cambios (`008`):** Motor de Valor Ganado (EVM), control de cambios con versionado de líneas base y registro de lecciones aprendidas.
 
 ## Arranque rápido en local (Docker Compose)
 
