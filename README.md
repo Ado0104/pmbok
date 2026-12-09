@@ -2,6 +2,14 @@
 
 Aplicación web para la gestión de portafolios y proyectos de software alineada a la **7.ª edición del PMBOK** y Cuadros de Mando Integrales (CMI), construida con Laravel 12, Blade, Tailwind CSS v4 y MongoDB.
 
+## Estado del MVP (Iteración 1 completa: Specs `001`–`005`)
+
+- **Base y CI/CD (`001`):** Laravel 12 MVC, MongoDB (`mongodb/laravel-mongodb`), Tailwind CSS v4, Docker Compose, Pint, Larastan, PHPUnit + cobertura ≥ 80 % y SonarQube Quality Gate en PRs.
+- **Usuarios, roles y auditoría (`002`):** Login, recuperación de contraseña, `Superadmin` (PMO) y `Administrador` (gerente), aislamiento estricto por proyecto (`ProjectPolicy`) y bitácora `/auditoria`.
+- **Portafolio y motor de fases (`003`):** Alta/edición de proyectos, filtros, plantillas de entregables con dominios PMBOK 7 (`/admin/fases`) y avance bloqueante por fases con aprobaciones.
+- **Fase de Inicio (`004`):** Acta de Constitución auditada, aprobación del sponsor y Matriz 2×2 de Poder e Interés sincronizada con los entregables de `Inicio`.
+- **CMI Básico (`005`):** Cuadro de Mando Integral por proyecto (`/proyectos/{project}/cmi`) y consolidado de portafolio (`/cmi/portafolio`) con semáforos, alertas y gráficas Chart.js.
+
 ## Arranque rápido en local (Docker Compose)
 
 ```bash

@@ -22,4 +22,4 @@ description: "Lista ordenada de tareas TDD para la spec 005-cmi-basico"
 
 ## Phase 5: T004 — Datos Demo Variados y Cierre del MVP
 
-- [ ] T004 Ampliar `PortfolioDemoSeeder` con proyectos en distintos semáforos (`verde`, `amarillo`, `rojo`) y fases, actualizar `README.md`/`CLAUDE.md` y ejecutar validación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite `npm run build`).
+- [x] T004 Ampliar `PortfolioDemoSeeder` con proyectos en distintos semáforos (`verde`, `amarillo`, `rojo`) y fases, actualizar `README.md`/`CLAUDE.md` y ejecutar validación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite `npm run build`).

@@ -4,11 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado del proyecto
 
-Proyecto académico (UTPL) de gestión de proyectos. Implementación en progreso sobre la rama `iteracion-1-mvp`:
+Proyecto académico (UTPL) de gestión de proyectos. **Iteración 1 (MVP: Specs `001`–`005`) completada** sobre la rama `iteracion-1-mvp`:
 - **Spec `001-base-y-ci`:** esqueleto Laravel 12 MVC con MongoDB (`mongodb/laravel-mongodb`), Blade + Tailwind CSS v4, `HealthCheckService` (`/`, `/health`), Docker Compose y pipeline CI en `.github/workflows/ci-pr.yml`.
 - **Spec `002-usuarios-roles`:** autenticación, recuperación de contraseña, roles `Superadmin` y `Administrador`, gestión de usuarios, aislamiento por proyecto (`ProjectPolicy`) y bitácora de auditoría (`AuditService` / `/auditoria`).
 - **Spec `003-portafolio-fases`:** CRUD de portafolio y asignación de gerentes (`PortfolioService`), plantillas configurables de entregables con dominios PMBOK 7 (`PhaseTemplateService`), motor estricto de 5 fases y aprobaciones (`PhaseEngineService`) y vista guiada de ciclo de vida.
 - **Spec `004-fase-inicio`:** Acta de Constitución auditada y aprobación del sponsor (`InitiationCharterService`), registro de interesados y matriz 2×2 Poder/Interés (`StakeholderService`) sincronizados con los entregables obligatorios de Inicio.
+- **Spec `005-cmi-basico`:** CMI básico de proyecto y de portafolio (`CmiService`, `CmiPolicy`, `CmiController`) con semáforos por umbrales por defecto y gráficas `Chart.js`.
 - Especificaciones SDD gestionadas con Spec Kit en `.specify/` y `specs/`.
 
 ## Comandos principales (dentro de Docker Compose)
