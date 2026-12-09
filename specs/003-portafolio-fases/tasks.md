@@ -14,7 +14,7 @@ description: "Lista ordenada de tareas TDD para la spec 003-portafolio-fases"
 
 ## Phase 3: T002 — Alta, Edición y Filtros del Portafolio (`Superadmin`)
 
-- [ ] T002 Escribir pruebas TDD (`PortfolioServiceTest`, `PortfolioManagementTest`) e implementar `PortfolioService`, `PortfolioController`, Form Requests (`StoreProjectRequest`, `UpdateProjectRequest`), `ProjectPolicy::managePortfolio`, vistas CRUD y filtros en `/proyectos`.
+- [x] T002 Escribir pruebas TDD (`PortfolioServiceTest`, `PortfolioManagementTest`) e implementar `PortfolioService`, `PortfolioController`, Form Requests (`StoreProjectRequest`, `UpdateProjectRequest`), `ProjectPolicy::managePortfolio`, vistas CRUD y filtros en `/proyectos`.
 
 ## Phase 4: T003 — Configuración de Entregables Obligatorios por Fase
 

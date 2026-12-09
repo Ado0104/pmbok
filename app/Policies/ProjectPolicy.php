@@ -28,6 +28,11 @@ class ProjectPolicy
         return $user->isSuperadmin();
     }
 
+    public function managePortfolio(User $user, Project $project): bool
+    {
+        return $user->isSuperadmin();
+    }
+
     public function update(User $user, Project $project): bool
     {
         return $user->isManager() && (string) $project->manager_id === (string) $user->getKey();

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -27,6 +28,13 @@ Route::middleware(['auth', 'active'])->group(function (): void {
 
     Route::get('/proyectos', [ProjectAccessController::class, 'index'])->name('projects.index');
     Route::get('/proyectos/{project}', [ProjectAccessController::class, 'show'])->name('projects.show');
+
+    Route::prefix('admin/proyectos')->name('admin.projects.')->group(function (): void {
+        Route::get('/crear', [PortfolioController::class, 'create'])->name('create');
+        Route::post('/', [PortfolioController::class, 'store'])->name('store');
+        Route::get('/{project}/editar', [PortfolioController::class, 'edit'])->name('edit');
+        Route::put('/{project}', [PortfolioController::class, 'update'])->name('update');
+    });
 
     Route::get('/auditoria', [AuditLogController::class, 'index'])->name('admin.audit.index');
 

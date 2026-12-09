@@ -4,14 +4,21 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\ProjectPhase;
+use App\Enums\ProjectStatus;
 use App\Models\Project;
 use App\Models\User;
+use App\Services\PortfolioService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 class ProjectAccessController extends Controller
 {
+    public function __construct(
+        private readonly PortfolioService $portfolioService,
+    ) {}
+
     public function index(Request $request): View
     {
         Gate::authorize('viewAny', Project::class);
@@ -19,13 +26,19 @@ class ProjectAccessController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $projects = Project::query()
-            ->forUser($user)
-            ->orderBy('code')
-            ->paginate(15);
+        $filters = [
+            'search' => $request->string('search')->toString(),
+            'phase' => $request->string('phase')->toString(),
+            'status' => $request->string('status')->toString(),
+            'manager_id' => $request->string('manager_id')->toString(),
+        ];
 
         return view('projects.index', [
-            'projects' => $projects,
+            'projects' => $this->portfolioService->listForUser($user, $filters),
+            'filters' => $filters,
+            'phases' => ProjectPhase::ordered(),
+            'statuses' => ProjectStatus::cases(),
+            'managers' => $user->isSuperadmin() ? $this->portfolioService->activeManagers() : collect(),
             'isSuperadmin' => $user->isSuperadmin(),
         ]);
     }
