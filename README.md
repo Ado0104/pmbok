@@ -12,6 +12,7 @@ Aplicación web para la gestión de portafolios y proyectos de software alineada
 - **Fase de Planificación (`006`):** Enfoque de desarrollo, alcance EDT/Backlog, cronograma con diagrama de Gantt, presupuesto por partidas (BAC), matriz RACI, comunicaciones, calidad, riesgos con severidad calculada y líneas base congeladas (`v1`).
 - **Fase de Ejecución (`007`):** Tablero Kanban, registro real de horas y costos (`AC`), gestión de incidentes y aceptación o rechazo de entregables ante el cliente.
 - **Seguimiento, control y cambios (`008`):** Motor de Valor Ganado (EVM), control de cambios con versionado de líneas base y registro de lecciones aprendidas.
+- **Fase de Cierre (`009`):** Validación previa de entregables/cambios, informe comparativo final, archivado en solo lectura y repositorio de lecciones (`/lecciones-aprendidas`).
 
 ## Arranque rápido en local (Docker Compose)
 

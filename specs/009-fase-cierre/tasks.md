@@ -18,4 +18,4 @@ description: "Lista ordenada de tareas TDD para la spec 009-fase-cierre"
 
 ## Phase 4: T003 — Vistas Accesibles de Cierre y Lecciones, Demo Seeder y Cierre Iteración 3
 
-- [ ] T003 Implementar vistas WCAG 2.2 AA (`projects/closure/show.blade.php`, `lessons/organizational.blade.php`), enlaces en `layouts/app.blade.php` y `projects/show.blade.php`, datos en `PortfolioDemoSeeder` (`PRJ-005`), actualizar `README.md`/`CLAUDE.md` y validar Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite.
+- [x] T003 Implementar vistas WCAG 2.2 AA (`projects/closure/show.blade.php`, `lessons/organizational.blade.php`), enlaces en `layouts/app.blade.php` y `projects/show.blade.php`, datos en `PortfolioDemoSeeder` (`PRJ-005`), actualizar `README.md`/`CLAUDE.md` y validar Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite.

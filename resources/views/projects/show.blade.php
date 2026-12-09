@@ -148,6 +148,10 @@
                     <p class="text-sm font-semibold text-blue-900">Lecciones aprendidas</p>
                     <p class="mt-1 text-xs text-slate-600">Aprendizajes y recomendaciones registradas en curso.</p>
                 </a>
+                <a href="{{ route('projects.closure.show', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Cierre formal e informe final</p>
+                    <p class="mt-1 text-xs text-slate-600">Validación de entregables, comparativa con líneas base y archivo.</p>
+                </a>
             </div>
         </section>
 

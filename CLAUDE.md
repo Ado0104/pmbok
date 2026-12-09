@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado del proyecto
 
-Proyecto académico (UTPL) de gestión de proyectos. **Iteración 1 (Specs `001`–`005`)** en `iteracion-1-mvp`; **Iteración 2 (Specs `006`–`007`) completada** en `iteracion-2-planificar-ejecutar`:
+Proyecto académico (UTPL) de gestión de proyectos. **Iteración 1 (Specs `001`–`005`)** en `iteracion-1-mvp`; **Iteración 2 (Specs `006`–`007`)** en `iteracion-2-planificar-ejecutar`; **Iteración 3 (Specs `008`–`009`) completada** en `iteracion-3-controlar-cerrar`:
 - **Spec `001-base-y-ci`:** esqueleto Laravel 12 MVC con MongoDB (`mongodb/laravel-mongodb`), Blade + Tailwind CSS v4, `HealthCheckService` (`/`, `/health`), Docker Compose y pipeline CI en `.github/workflows/ci-pr.yml`.
 - **Spec `002-usuarios-roles`:** autenticación, recuperación de contraseña, roles `Superadmin` y `Administrador`, gestión de usuarios, aislamiento por proyecto (`ProjectPolicy`) y bitácora de auditoría (`AuditService` / `/auditoria`).
 - **Spec `003-portafolio-fases`:** CRUD de portafolio y asignación de gerentes (`PortfolioService`), plantillas configurables de entregables con dominios PMBOK 7 (`PhaseTemplateService`), motor estricto de 5 fases y aprobaciones (`PhaseEngineService`) y vista guiada de ciclo de vida.
@@ -13,6 +13,7 @@ Proyecto académico (UTPL) de gestión de proyectos. **Iteración 1 (Specs `001`
 - **Spec `006-fase-planificacion`:** enfoque (`predictivo`/`agil`/`hibrido`), alcance EDT/Backlog, cronograma con diagrama de Gantt, presupuesto por partidas (BAC), matriz RACI, comunicaciones, calidad, registro de riesgos con severidad (`RiskService`) y congelación inmutable de líneas base `v1` (`PlanningService`, `BaselineVersion`).
 - **Spec `007-fase-ejecucion`:** tablero Kanban con horas y costos reales `AC` (`ExecutionTaskService`), incidentes por prioridad/origen (`IncidentService`) y aceptación de entregables ante el cliente con retorno automático a trabajo si se rechazan (`ExecutionDeliverableService`).
 - **Spec `008-seguimiento-control`:** cálculo EVM completo (`PV`, `EV`, `AC`, `CV`, `SV`, `CPI`, `SPI`, `EAC`, `ETC`, `VAC`) en `EvmService`, solicitudes de cambio con versionado de `BaselineVersion` (`ChangeRequestService`) y lecciones aprendidas (`LessonLearnedService`).
+- **Spec `009-fase-cierre`:** validación estricta de cierre sin entregables ni cambios pendientes, informe comparativo contra líneas base, archivo en solo lectura y repositorio organizacional de lecciones (`/lecciones-aprendidas`) vía `ProjectClosureService`.
 - Especificaciones SDD gestionadas con Spec Kit en `.specify/` y `specs/`.
 
 ## Comandos principales (dentro de Docker Compose)

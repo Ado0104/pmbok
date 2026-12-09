@@ -33,6 +33,7 @@
 
                 @auth
                     <a href="{{ route('projects.index') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">Proyectos</a>
+                    <a href="{{ route('lessons.organizational') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">Lecciones</a>
 
                     @if (auth()->user()->isSuperadmin())
                         <a href="{{ route('cmi.portfolio') }}" class="rounded px-2 py-1 text-slate-800 hover:text-blue-800">CMI Portafolio</a>

@@ -26,6 +26,7 @@ use App\Models\ExecutionTask;
 use App\Models\LessonLearned;
 use App\Models\Project;
 use App\Models\ProjectCharter;
+use App\Models\ProjectClosure;
 use App\Models\ProjectIncident;
 use App\Models\ProjectPlan;
 use App\Models\ProjectRisk;
@@ -403,6 +404,38 @@ class PortfolioDemoSeeder extends Seeder
                         'situation' => 'Esquemas heterogéneos retrasaron el ETL inicial.',
                         'lesson' => 'Validar contratos de datos desde Planificación.',
                         'recommendation' => 'Incorporar pruebas de contrato automatizadas.',
+                        'author_name' => $manager->name,
+                        'recorded_by_id' => (string) $manager->getKey(),
+                    ],
+                );
+            }
+
+            if ($sample['code'] === 'PRJ-005') {
+                ProjectClosure::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey()],
+                    [
+                        'executive_summary' => 'Migración institucional completada con cero pérdida documental.',
+                        'scope_comparison' => '100% de repositorios migrados conforme a EDT.',
+                        'schedule_comparison' => 'Entregado 3 días antes del hito comprometido.',
+                        'cost_comparison' => 'Ejecutado al 96% del presupuesto BAC ($27,840.00 / $29,000.00).',
+                        'quality_comparison' => 'Auditoría de integridad 100% aprobada.',
+                        'client_satisfaction_score' => 5,
+                        'lessons_consolidated' => 'Automatizar verificación de hashes antes del corte de producción.',
+                        'formal_acceptance_by' => 'Dirección de Tecnologías UTPL',
+                        'status' => 'cerrado',
+                        'approved_by_id' => (string) ($pmo?->getKey() ?? 'pmo'),
+                        'approved_by_name' => $pmo?->name ?? 'Líder PMO',
+                        'closed_at' => $now->subDays(2)->toIso8601String(),
+                    ],
+                );
+
+                LessonLearned::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'category' => 'Migración'],
+                    [
+                        'phase' => ProjectPhase::Cierre->value,
+                        'situation' => 'Validación masiva de objetos digitales.',
+                        'lesson' => 'Automatizar verificación de integridad por lotes.',
+                        'recommendation' => 'Incluir scripts de auditoría SHA-256 en el plan.',
                         'author_name' => $manager->name,
                         'recorded_by_id' => (string) $manager->getKey(),
                     ],
