@@ -18,7 +18,7 @@ description: "Lista ordenada de tareas TDD para la spec 006-fase-planificacion"
 
 ## Phase 4: T003 — Controladores, Form Requests y Rutas Protegidas
 
-- [ ] T003 Escribir pruebas Feature TDD (`PlanningWorkflowTest`, `RiskManagementTest`) e implementar `PlanningController`, `RiskController`, Form Requests (`SaveScopeApproachRequest`, `SaveScheduleBudgetRequest`, `SaveGovernanceRequest`, `ApproveBaselineRequest`, `SaveRiskRequest`) y rutas en `routes/web.php`.
+- [x] T003 Escribir pruebas Feature TDD (`PlanningWorkflowTest`, `RiskManagementTest`) e implementar `PlanningController`, `RiskController`, Form Requests (`SaveScopeApproachRequest`, `SaveScheduleBudgetRequest`, `SaveGovernanceRequest`, `ApproveBaselineRequest`, `SaveRiskRequest`) y rutas en `routes/web.php`.
 
 ## Phase 5: T004 — Vistas Accesibles con Diagrama de Gantt, Seeder y Cierre
 

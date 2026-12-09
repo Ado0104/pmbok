@@ -13,6 +13,8 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Initiation\ProjectCharterController;
 use App\Http\Controllers\Initiation\StakeholderController;
 use App\Http\Controllers\PhaseTransitionController;
+use App\Http\Controllers\Planning\PlanningController;
+use App\Http\Controllers\Planning\RiskController;
 use App\Http\Controllers\ProjectAccessController;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +51,17 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('/proyectos/{project}/inicio/interesados', [StakeholderController::class, 'store'])->name('projects.initiation.stakeholders.store');
     Route::put('/proyectos/{project}/inicio/interesados/{stakeholder}', [StakeholderController::class, 'update'])->name('projects.initiation.stakeholders.update');
     Route::delete('/proyectos/{project}/inicio/interesados/{stakeholder}', [StakeholderController::class, 'destroy'])->name('projects.initiation.stakeholders.destroy');
+
+    Route::get('/proyectos/{project}/planificacion', [PlanningController::class, 'show'])->name('projects.planning.show');
+    Route::put('/proyectos/{project}/planificacion/enfoque-alcance', [PlanningController::class, 'saveScopeApproach'])->name('projects.planning.scope.save');
+    Route::put('/proyectos/{project}/planificacion/cronograma-costos', [PlanningController::class, 'saveScheduleAndBudget'])->name('projects.planning.schedule-budget.save');
+    Route::put('/proyectos/{project}/planificacion/equipo-calidad', [PlanningController::class, 'saveGovernance'])->name('projects.planning.governance.save');
+    Route::post('/proyectos/{project}/planificacion/aprobar-lineas-base', [PlanningController::class, 'approveBaseline'])->name('projects.planning.baseline.approve');
+
+    Route::get('/proyectos/{project}/planificacion/riesgos', [RiskController::class, 'index'])->name('projects.planning.risks.index');
+    Route::post('/proyectos/{project}/planificacion/riesgos', [RiskController::class, 'store'])->name('projects.planning.risks.store');
+    Route::put('/proyectos/{project}/planificacion/riesgos/{risk}', [RiskController::class, 'update'])->name('projects.planning.risks.update');
+    Route::delete('/proyectos/{project}/planificacion/riesgos/{risk}', [RiskController::class, 'destroy'])->name('projects.planning.risks.destroy');
 
     Route::prefix('admin/proyectos')->name('admin.projects.')->group(function (): void {
         Route::get('/crear', [PortfolioController::class, 'create'])->name('create');
