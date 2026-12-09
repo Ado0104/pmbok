@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\PhaseTemplateController;
 use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
@@ -37,6 +38,12 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     });
 
     Route::get('/auditoria', [AuditLogController::class, 'index'])->name('admin.audit.index');
+
+    Route::prefix('admin/fases')->name('admin.phases.')->group(function (): void {
+        Route::get('/', [PhaseTemplateController::class, 'index'])->name('index');
+        Route::get('/{phase}/editar', [PhaseTemplateController::class, 'edit'])->name('edit');
+        Route::put('/{phase}', [PhaseTemplateController::class, 'update'])->name('update');
+    });
 
     Route::prefix('admin/usuarios')->name('admin.users.')->group(function (): void {
         Route::get('/', [UserController::class, 'index'])->name('index');

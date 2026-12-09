@@ -18,7 +18,7 @@ description: "Lista ordenada de tareas TDD para la spec 003-portafolio-fases"
 
 ## Phase 4: T003 — Configuración de Entregables Obligatorios por Fase
 
-- [ ] T003 Escribir pruebas TDD (`PhaseTemplateServiceTest`, `PhaseTemplatePolicyTest`, `PhaseTemplateManagementTest`) e implementar `PhaseTemplateService`, `PhaseTemplatePolicy`, `PhaseTemplateController`, `UpdatePhaseTemplateRequest` y vistas `/admin/fases`.
+- [x] T003 Escribir pruebas TDD (`PhaseTemplateServiceTest`, `PhaseTemplatePolicyTest`, `PhaseTemplateManagementTest`) e implementar `PhaseTemplateService`, `PhaseTemplatePolicy`, `PhaseTemplateController`, `UpdatePhaseTemplateRequest` y vistas `/admin/fases`.
 
 ## Phase 5: T004 — Motor Estricto de Fases y Aprobaciones
 
