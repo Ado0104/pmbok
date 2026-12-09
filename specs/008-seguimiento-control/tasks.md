@@ -14,7 +14,7 @@ description: "Lista ordenada de tareas TDD para la spec 008-seguimiento-control"
 
 ## Phase 3: T002 — Servicios EVM, Control de Cambios y Lecciones Aprendidas
 
-- [ ] T002 Escribir pruebas TDD (`EvmServiceTest`, `ChangeRequestServiceTest`) e implementar `EvmService` (fórmulas validadas con casos numéricos conocidos), `ChangeRequestService` (aprobación que crea nueva `BaselineVersion` y conserva historial) y `LessonLearnedService`, sincronizando `SEG-EVM` y `SEG-RIESGOS-CAMBIOS`.
+- [x] T002 Escribir pruebas TDD (`EvmServiceTest`, `ChangeRequestServiceTest`) e implementar `EvmService` (fórmulas validadas con casos numéricos conocidos), `ChangeRequestService` (aprobación que crea nueva `BaselineVersion` y conserva historial) y `LessonLearnedService`, sincronizando `SEG-EVM` y `SEG-RIESGOS-CAMBIOS`.
 
 ## Phase 4: T003 — Controladores, Form Requests y Rutas
 
