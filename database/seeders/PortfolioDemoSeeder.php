@@ -6,14 +6,22 @@ namespace Database\Seeders;
 
 use App\Enums\BaselineStatus;
 use App\Enums\CharterStatus;
+use App\Enums\DeliverableAcceptanceStatus;
 use App\Enums\DevelopmentApproach;
+use App\Enums\IncidentOrigin;
+use App\Enums\IncidentPriority;
+use App\Enums\IncidentStatus;
 use App\Enums\PowerInterestLevel;
 use App\Enums\ProjectPhase;
 use App\Enums\ProjectStatus;
 use App\Enums\RiskStatus;
+use App\Enums\TaskStatus;
 use App\Models\BaselineVersion;
+use App\Models\ExecutionDeliverable;
+use App\Models\ExecutionTask;
 use App\Models\Project;
 use App\Models\ProjectCharter;
+use App\Models\ProjectIncident;
 use App\Models\ProjectPlan;
 use App\Models\ProjectRisk;
 use App\Models\Stakeholder;
@@ -263,6 +271,69 @@ class PortfolioDemoSeeder extends Seeder
                         'scope_snapshot' => ['development_approach' => DevelopmentApproach::Agil->value, 'items' => $plan3->scope_items ?? []],
                         'schedule_snapshot' => ['start_date' => '2026-10-05', 'end_date' => '2026-12-20', 'total_days' => 77, 'activities' => $plan3->schedule_activities ?? []],
                         'cost_snapshot' => ['items' => $plan3->budget_items ?? [], 'total_bac' => 65000.0],
+                    ],
+                );
+
+                ExecutionTask::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'code' => 'TSK-01'],
+                    [
+                        'title' => 'Autenticación biométrica e institucional',
+                        'assignee_name' => $manager->name,
+                        'status' => TaskStatus::Completada,
+                        'progress_percent' => 100,
+                        'scope_item_code' => 'EP-1',
+                        'schedule_activity_code' => 'SP-1',
+                        'estimated_cost' => 24000.0,
+                        'actual_hours' => 136.0,
+                        'actual_cost' => 23200.0,
+                        'work_logs' => [
+                            ['logged_at' => $now->subDays(4)->toIso8601String(), 'worker_name' => $manager->name, 'hours' => 136.0, 'cost' => 23200.0, 'note' => 'Sprint 1 completado'],
+                        ],
+                    ],
+                );
+
+                ExecutionTask::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'code' => 'TSK-02'],
+                    [
+                        'title' => 'Servicio push de notificaciones académicas',
+                        'assignee_name' => $manager->name,
+                        'status' => TaskStatus::EnProgreso,
+                        'progress_percent' => 55,
+                        'scope_item_code' => 'ST-2',
+                        'schedule_activity_code' => 'SP-2',
+                        'estimated_cost' => 18000.0,
+                        'actual_hours' => 64.0,
+                        'actual_cost' => 9800.0,
+                        'work_logs' => [
+                            ['logged_at' => $now->subDays(2)->toIso8601String(), 'worker_name' => $manager->name, 'hours' => 64.0, 'cost' => 9800.0, 'note' => 'Avance parcial Sprint 2'],
+                        ],
+                    ],
+                );
+
+                ProjectIncident::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'code' => 'INC-01'],
+                    [
+                        'title' => 'Latencia intermitente en notificaciones iOS',
+                        'description' => 'Retraso puntual en dispositivos antiguos durante horas pico.',
+                        'priority' => IncidentPriority::Media,
+                        'origin' => IncidentOrigin::Cliente,
+                        'status' => IncidentStatus::EnAtencion,
+                        'assignee_name' => $manager->name,
+                    ],
+                );
+
+                ExecutionDeliverable::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'code' => 'ENT-01'],
+                    [
+                        'title' => 'Módulo de acceso móvil UTPL',
+                        'acceptance_criteria' => 'Login institucional en < 2 segundos.',
+                        'status' => DeliverableAcceptanceStatus::Aceptado,
+                        'submitted_at' => $now->subDays(3)->toIso8601String(),
+                        'client_name' => 'Dirección de Tecnologías UTPL',
+                        'accepted_at' => $now->subDays(2)->toIso8601String(),
+                        'review_history' => [
+                            ['action' => 'aceptado', 'actor_name' => $manager->name, 'client_name' => 'Dirección de Tecnologías UTPL', 'comment' => 'Validado en piloto.', 'recorded_at' => $now->subDays(2)->toIso8601String()],
+                        ],
                     ],
                 );
             }

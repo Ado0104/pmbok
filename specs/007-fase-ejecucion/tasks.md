@@ -22,4 +22,4 @@ description: "Lista ordenada de tareas TDD para la spec 007-fase-ejecucion"
 
 ## Phase 5: T004 — Vistas Kanban, Incidentes, Entregables, Seeder y Cierre
 
-- [ ] T004 Implementar vistas WCAG 2.2 AA en español (`projects/execution/{kanban,incidents,deliverables}.blade.php`), enlaces en `projects/show.blade.php`, datos demo en `PortfolioDemoSeeder`, actualización de `README.md`/`CLAUDE.md` y verificación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite).
+- [x] T004 Implementar vistas WCAG 2.2 AA en español (`projects/execution/{kanban,incidents,deliverables}.blade.php`), enlaces en `projects/show.blade.php`, datos demo en `PortfolioDemoSeeder`, actualización de `README.md`/`CLAUDE.md` y verificación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite).

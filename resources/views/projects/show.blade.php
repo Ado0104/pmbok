@@ -124,6 +124,18 @@
                     <p class="text-sm font-semibold text-blue-900">Registro de riesgos</p>
                     <p class="mt-1 text-xs text-slate-600">Matriz de probabilidad, impacto, severidad y plan de respuesta.</p>
                 </a>
+                <a href="{{ route('projects.execution.kanban.index', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Tablero Kanban y AC</p>
+                    <p class="mt-1 text-xs text-slate-600">Tareas operativas, porcentaje de avance, horas trabajadas y costo real.</p>
+                </a>
+                <a href="{{ route('projects.execution.incidents.index', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Incidentes</p>
+                    <p class="mt-1 text-xs text-slate-600">Bloqueos por prioridad, origen cliente/interno y resolución.</p>
+                </a>
+                <a href="{{ route('projects.execution.deliverables.index', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Entregables al cliente</p>
+                    <p class="mt-1 text-xs text-slate-600">Presentación formal y registro de aceptación o rechazo.</p>
+                </a>
             </div>
         </section>
 
