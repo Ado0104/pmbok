@@ -48,6 +48,11 @@ class EnsureMongoIndexesCommand extends Command
         $database->selectCollection('stakeholders')->createIndex(['project_id' => 1], ['name' => 'stakeholder_project_idx']);
         $database->selectCollection('stakeholders')->createIndex(['project_id' => 1, 'power_level' => 1, 'interest_level' => 1], ['name' => 'stakeholder_matrix_idx']);
 
+        $database->selectCollection('project_plans')->createIndex(['project_id' => 1], ['unique' => true, 'name' => 'plan_project_unique']);
+        $database->selectCollection('baseline_versions')->createIndex(['project_id' => 1, 'version' => 1], ['unique' => true, 'name' => 'baseline_project_version_unique']);
+        $database->selectCollection('project_risks')->createIndex(['project_id' => 1, 'severity' => -1], ['name' => 'risk_project_severity_idx']);
+        $database->selectCollection('project_risks')->createIndex(['project_id' => 1, 'code' => 1], ['unique' => true, 'name' => 'risk_project_code_unique']);
+
         $database->selectCollection('password_reset_tokens')->createIndex(['email' => 1], ['name' => 'email_idx']);
 
         $this->info('Índices de MongoDB verificados correctamente.');

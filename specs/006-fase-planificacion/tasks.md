@@ -10,7 +10,7 @@ description: "Lista ordenada de tareas TDD para la spec 006-fase-planificacion"
 
 ## Phase 2: T001 — Enums, Modelos MongoDB e Índices de Planificación
 
-- [ ] T001 Escribir pruebas unitarias TDD (`PlanningModelsTest`) e implementar enums (`DevelopmentApproach`, `BaselineStatus`, `RiskStatus`, `RaciRole`), modelos (`ProjectPlan`, `BaselineVersion`, `ProjectRisk`), índices en `EnsureMongoIndexesCommand` y limpieza en `RefreshesMongoDatabase`.
+- [x] T001 Escribir pruebas unitarias TDD (`PlanningModelsTest`) e implementar enums (`DevelopmentApproach`, `BaselineStatus`, `RiskStatus`, `RaciRole`), modelos (`ProjectPlan`, `BaselineVersion`, `ProjectRisk`), índices en `EnsureMongoIndexesCommand` y limpieza en `RefreshesMongoDatabase`.
 
 ## Phase 3: T002 — Servicios de Planificación, Líneas Base y Riesgos
 
