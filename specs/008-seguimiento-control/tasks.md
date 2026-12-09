@@ -10,7 +10,7 @@ description: "Lista ordenada de tareas TDD para la spec 008-seguimiento-control"
 
 ## Phase 2: T001 — Enum, Modelos MongoDB e Índices
 
-- [ ] T001 Escribir pruebas unitarias TDD (`MonitoringModelsTest`) e implementar `ChangeRequestStatus`, modelos (`EvmSnapshot`, `ChangeRequest`, `LessonLearned`), índices en `EnsureMongoIndexesCommand` y limpieza en `RefreshesMongoDatabase`.
+- [x] T001 Escribir pruebas unitarias TDD (`MonitoringModelsTest`) e implementar `ChangeRequestStatus`, modelos (`EvmSnapshot`, `ChangeRequest`, `LessonLearned`), índices en `EnsureMongoIndexesCommand` y limpieza en `RefreshesMongoDatabase`.
 
 ## Phase 3: T002 — Servicios EVM, Control de Cambios y Lecciones Aprendidas
 

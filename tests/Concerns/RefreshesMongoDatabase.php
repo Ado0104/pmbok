@@ -29,6 +29,9 @@ trait RefreshesMongoDatabase
             'execution_tasks',
             'project_incidents',
             'execution_deliverables',
+            'evm_snapshots',
+            'change_requests',
+            'lessons_learned',
             'password_reset_tokens',
         ] as $collection) {
             $database->selectCollection($collection)->deleteMany([]);
