@@ -19,7 +19,17 @@ export function mountPlanningRepeaters() {
 
             const nextIndex = rows.length;
             const clone = template.cloneNode(true);
+            clone.querySelectorAll('label[for]').forEach((label) => {
+                const target = label.getAttribute('for');
+                if (target) {
+                    label.setAttribute('for', target.replace(/_\d+$/, `_${nextIndex}`));
+                }
+            });
             clone.querySelectorAll('input, select, textarea').forEach((field) => {
+                const id = field.getAttribute('id');
+                if (id) {
+                    field.setAttribute('id', id.replace(/_\d+$/, `_${nextIndex}`));
+                }
                 const name = field.getAttribute('name');
                 if (name) {
                     field.setAttribute('name', name.replace(/\[\d+]/, `[${nextIndex}]`));

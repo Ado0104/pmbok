@@ -114,28 +114,28 @@
                     @foreach ($scopeItems as $i => $item)
                         <div class="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 md:grid-cols-6" data-row>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Código</label>
-                                <input name="scope_items[{{ $i }}][code]" type="text" required @disabled(! $canEditBaselines) value="{{ $item['code'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="scope_code_{{ $i }}" class="block text-xs font-medium text-slate-700">Código</label>
+                                <input id="scope_code_{{ $i }}" name="scope_items[{{ $i }}][code]" type="text" required @disabled(! $canEditBaselines) value="{{ $item['code'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div class="md:col-span-2">
-                                <label class="block text-xs font-medium text-slate-700">Título</label>
-                                <input name="scope_items[{{ $i }}][title]" type="text" required @disabled(! $canEditBaselines) value="{{ $item['title'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="scope_title_{{ $i }}" class="block text-xs font-medium text-slate-700">Título</label>
+                                <input id="scope_title_{{ $i }}" name="scope_items[{{ $i }}][title]" type="text" required @disabled(! $canEditBaselines) value="{{ $item['title'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Tipo</label>
-                                <select name="scope_items[{{ $i }}][type]" @disabled(! $canEditBaselines) class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="scope_type_{{ $i }}" class="block text-xs font-medium text-slate-700">Tipo</label>
+                                <select id="scope_type_{{ $i }}" name="scope_items[{{ $i }}][type]" @disabled(! $canEditBaselines) class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                                     <option value="wbs" @selected(($item['type'] ?? 'wbs') === 'wbs')>Paquete EDT</option>
                                     <option value="epic" @selected(($item['type'] ?? '') === 'epic')>Épica</option>
                                     <option value="story" @selected(($item['type'] ?? '') === 'story')>Historia</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Horas est.</label>
-                                <input name="scope_items[{{ $i }}][estimated_hours]" type="number" step="0.5" min="0" @disabled(! $canEditBaselines) value="{{ $item['estimated_hours'] ?? 0 }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="scope_hours_{{ $i }}" class="block text-xs font-medium text-slate-700">Horas est.</label>
+                                <input id="scope_hours_{{ $i }}" name="scope_items[{{ $i }}][estimated_hours]" type="number" step="0.5" min="0" @disabled(! $canEditBaselines) value="{{ $item['estimated_hours'] ?? 0 }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Costo plan.</label>
-                                <input name="scope_items[{{ $i }}][planned_cost]" type="number" step="0.01" min="0" @disabled(! $canEditBaselines) value="{{ $item['planned_cost'] ?? 0 }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="scope_cost_{{ $i }}" class="block text-xs font-medium text-slate-700">Costo plan.</label>
+                                <input id="scope_cost_{{ $i }}" name="scope_items[{{ $i }}][planned_cost]" type="number" step="0.01" min="0" @disabled(! $canEditBaselines) value="{{ $item['planned_cost'] ?? 0 }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                         </div>
                     @endforeach
@@ -205,28 +205,28 @@
                     @foreach ($activities as $i => $act)
                         <div class="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 md:grid-cols-6" data-row>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Código</label>
-                                <input name="schedule_activities[{{ $i }}][code]" type="text" required @disabled(! $canEditBaselines) value="{{ $act['code'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="act_code_{{ $i }}" class="block text-xs font-medium text-slate-700">Código</label>
+                                <input id="act_code_{{ $i }}" name="schedule_activities[{{ $i }}][code]" type="text" required @disabled(! $canEditBaselines) value="{{ $act['code'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Actividad / hito</label>
-                                <input name="schedule_activities[{{ $i }}][name]" type="text" required @disabled(! $canEditBaselines) value="{{ $act['name'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="act_name_{{ $i }}" class="block text-xs font-medium text-slate-700">Actividad / hito</label>
+                                <input id="act_name_{{ $i }}" name="schedule_activities[{{ $i }}][name]" type="text" required @disabled(! $canEditBaselines) value="{{ $act['name'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Inicio</label>
-                                <input name="schedule_activities[{{ $i }}][start_date]" type="date" required @disabled(! $canEditBaselines) value="{{ $act['start_date'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="act_start_{{ $i }}" class="block text-xs font-medium text-slate-700">Inicio</label>
+                                <input id="act_start_{{ $i }}" name="schedule_activities[{{ $i }}][start_date]" type="date" required @disabled(! $canEditBaselines) value="{{ $act['start_date'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Fin</label>
-                                <input name="schedule_activities[{{ $i }}][end_date]" type="date" required @disabled(! $canEditBaselines) value="{{ $act['end_date'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="act_end_{{ $i }}" class="block text-xs font-medium text-slate-700">Fin</label>
+                                <input id="act_end_{{ $i }}" name="schedule_activities[{{ $i }}][end_date]" type="date" required @disabled(! $canEditBaselines) value="{{ $act['end_date'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Dependencia</label>
-                                <input name="schedule_activities[{{ $i }}][dependency_code]" type="text" @disabled(! $canEditBaselines) value="{{ $act['dependency_code'] ?? '' }}" placeholder="Ej. ACT-1" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="act_dep_{{ $i }}" class="block text-xs font-medium text-slate-700">Dependencia</label>
+                                <input id="act_dep_{{ $i }}" name="schedule_activities[{{ $i }}][dependency_code]" type="text" @disabled(! $canEditBaselines) value="{{ $act['dependency_code'] ?? '' }}" placeholder="Ej. ACT-1" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div class="flex items-end pb-1">
-                                <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-800">
-                                    <input type="checkbox" name="schedule_activities[{{ $i }}][is_milestone]" value="1" @checked((bool) ($act['is_milestone'] ?? false)) @disabled(! $canEditBaselines)>
+                                <label for="act_mile_{{ $i }}" class="inline-flex items-center gap-2 text-xs font-medium text-slate-800">
+                                    <input id="act_mile_{{ $i }}" type="checkbox" name="schedule_activities[{{ $i }}][is_milestone]" value="1" @checked((bool) ($act['is_milestone'] ?? false)) @disabled(! $canEditBaselines)>
                                     Es hito
                                 </label>
                             </div>
@@ -246,20 +246,20 @@
                     @foreach ($budgetItems as $i => $item)
                         <div class="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 md:grid-cols-4" data-row>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Código</label>
-                                <input name="budget_items[{{ $i }}][code]" type="text" required @disabled(! $canEditBaselines) value="{{ $item['code'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="bud_code_{{ $i }}" class="block text-xs font-medium text-slate-700">Código</label>
+                                <input id="bud_code_{{ $i }}" name="budget_items[{{ $i }}][code]" type="text" required @disabled(! $canEditBaselines) value="{{ $item['code'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Categoría</label>
-                                <input name="budget_items[{{ $i }}][category]" type="text" required @disabled(! $canEditBaselines) value="{{ $item['category'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="bud_cat_{{ $i }}" class="block text-xs font-medium text-slate-700">Categoría</label>
+                                <input id="bud_cat_{{ $i }}" name="budget_items[{{ $i }}][category]" type="text" required @disabled(! $canEditBaselines) value="{{ $item['category'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Descripción</label>
-                                <input name="budget_items[{{ $i }}][description]" type="text" required @disabled(! $canEditBaselines) value="{{ $item['description'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="bud_desc_{{ $i }}" class="block text-xs font-medium text-slate-700">Descripción</label>
+                                <input id="bud_desc_{{ $i }}" name="budget_items[{{ $i }}][description]" type="text" required @disabled(! $canEditBaselines) value="{{ $item['description'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Monto planificado ($)</label>
-                                <input name="budget_items[{{ $i }}][planned_amount]" type="number" step="0.01" min="0" required @disabled(! $canEditBaselines) value="{{ $item['planned_amount'] ?? 0 }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="bud_amt_{{ $i }}" class="block text-xs font-medium text-slate-700">Monto planificado ($)</label>
+                                <input id="bud_amt_{{ $i }}" name="budget_items[{{ $i }}][planned_amount]" type="number" step="0.01" min="0" required @disabled(! $canEditBaselines) value="{{ $item['planned_amount'] ?? 0 }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                         </div>
                     @endforeach
@@ -295,20 +295,20 @@
                     @foreach ($raciEntries as $i => $row)
                         <div class="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 md:grid-cols-4" data-row>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Entregable / actividad</label>
-                                <input name="raci_entries[{{ $i }}][deliverable_or_activity]" type="text" required @disabled(! $canEditPhase) value="{{ $row['deliverable_or_activity'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="raci_del_{{ $i }}" class="block text-xs font-medium text-slate-700">Entregable / actividad</label>
+                                <input id="raci_del_{{ $i }}" name="raci_entries[{{ $i }}][deliverable_or_activity]" type="text" required @disabled(! $canEditPhase) value="{{ $row['deliverable_or_activity'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Rol en equipo</label>
-                                <input name="raci_entries[{{ $i }}][role_name]" type="text" required @disabled(! $canEditPhase) value="{{ $row['role_name'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="raci_role_{{ $i }}" class="block text-xs font-medium text-slate-700">Rol en equipo</label>
+                                <input id="raci_role_{{ $i }}" name="raci_entries[{{ $i }}][role_name]" type="text" required @disabled(! $canEditPhase) value="{{ $row['role_name'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Persona responsable</label>
-                                <input name="raci_entries[{{ $i }}][responsible_name]" type="text" required @disabled(! $canEditPhase) value="{{ $row['responsible_name'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="raci_resp_{{ $i }}" class="block text-xs font-medium text-slate-700">Persona responsable</label>
+                                <input id="raci_resp_{{ $i }}" name="raci_entries[{{ $i }}][responsible_name]" type="text" required @disabled(! $canEditPhase) value="{{ $row['responsible_name'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Nivel RACI</label>
-                                <select name="raci_entries[{{ $i }}][raci]" @disabled(! $canEditPhase) class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="raci_lvl_{{ $i }}" class="block text-xs font-medium text-slate-700">Nivel RACI</label>
+                                <select id="raci_lvl_{{ $i }}" name="raci_entries[{{ $i }}][raci]" @disabled(! $canEditPhase) class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                                     @foreach ($raciRoles as $role)
                                         <option value="{{ $role->value }}" @selected(($row['raci'] ?? 'R') === $role->value)>{{ $role->label() }}</option>
                                     @endforeach
@@ -330,24 +330,24 @@
                     @foreach ($commPlans as $i => $comm)
                         <div class="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 md:grid-cols-5" data-row>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Audiencia</label>
-                                <input name="communication_plans[{{ $i }}][audience]" type="text" required @disabled(! $canEditPhase) value="{{ $comm['audience'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="comm_aud_{{ $i }}" class="block text-xs font-medium text-slate-700">Audiencia</label>
+                                <input id="comm_aud_{{ $i }}" name="communication_plans[{{ $i }}][audience]" type="text" required @disabled(! $canEditPhase) value="{{ $comm['audience'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Canal</label>
-                                <input name="communication_plans[{{ $i }}][channel]" type="text" required @disabled(! $canEditPhase) value="{{ $comm['channel'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="comm_chan_{{ $i }}" class="block text-xs font-medium text-slate-700">Canal</label>
+                                <input id="comm_chan_{{ $i }}" name="communication_plans[{{ $i }}][channel]" type="text" required @disabled(! $canEditPhase) value="{{ $comm['channel'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Frecuencia</label>
-                                <input name="communication_plans[{{ $i }}][frequency]" type="text" required @disabled(! $canEditPhase) value="{{ $comm['frequency'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="comm_freq_{{ $i }}" class="block text-xs font-medium text-slate-700">Frecuencia</label>
+                                <input id="comm_freq_{{ $i }}" name="communication_plans[{{ $i }}][frequency]" type="text" required @disabled(! $canEditPhase) value="{{ $comm['frequency'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Responsable</label>
-                                <input name="communication_plans[{{ $i }}][owner]" type="text" required @disabled(! $canEditPhase) value="{{ $comm['owner'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="comm_owner_{{ $i }}" class="block text-xs font-medium text-slate-700">Responsable</label>
+                                <input id="comm_owner_{{ $i }}" name="communication_plans[{{ $i }}][owner]" type="text" required @disabled(! $canEditPhase) value="{{ $comm['owner'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Propósito</label>
-                                <input name="communication_plans[{{ $i }}][content_purpose]" type="text" required @disabled(! $canEditPhase) value="{{ $comm['content_purpose'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="comm_purp_{{ $i }}" class="block text-xs font-medium text-slate-700">Propósito</label>
+                                <input id="comm_purp_{{ $i }}" name="communication_plans[{{ $i }}][content_purpose]" type="text" required @disabled(! $canEditPhase) value="{{ $comm['content_purpose'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                         </div>
                     @endforeach
@@ -365,20 +365,20 @@
                     @foreach ($qualityCriteria as $i => $crit)
                         <div class="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 md:grid-cols-4" data-row>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Entregable</label>
-                                <input name="quality_criteria[{{ $i }}][deliverable_name]" type="text" required @disabled(! $canEditPhase) value="{{ $crit['deliverable_name'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="qual_del_{{ $i }}" class="block text-xs font-medium text-slate-700">Entregable</label>
+                                <input id="qual_del_{{ $i }}" name="quality_criteria[{{ $i }}][deliverable_name]" type="text" required @disabled(! $canEditPhase) value="{{ $crit['deliverable_name'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Métrica</label>
-                                <input name="quality_criteria[{{ $i }}][metric]" type="text" required @disabled(! $canEditPhase) value="{{ $crit['metric'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="qual_met_{{ $i }}" class="block text-xs font-medium text-slate-700">Métrica</label>
+                                <input id="qual_met_{{ $i }}" name="quality_criteria[{{ $i }}][metric]" type="text" required @disabled(! $canEditPhase) value="{{ $crit['metric'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Criterio de aceptación</label>
-                                <input name="quality_criteria[{{ $i }}][acceptance_criteria]" type="text" required @disabled(! $canEditPhase) value="{{ $crit['acceptance_criteria'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="qual_acc_{{ $i }}" class="block text-xs font-medium text-slate-700">Criterio de aceptación</label>
+                                <input id="qual_acc_{{ $i }}" name="quality_criteria[{{ $i }}][acceptance_criteria]" type="text" required @disabled(! $canEditPhase) value="{{ $crit['acceptance_criteria'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700">Método de verificación</label>
-                                <input name="quality_criteria[{{ $i }}][verification_method]" type="text" required @disabled(! $canEditPhase) value="{{ $crit['verification_method'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                                <label for="qual_ver_{{ $i }}" class="block text-xs font-medium text-slate-700">Método de verificación</label>
+                                <input id="qual_ver_{{ $i }}" name="quality_criteria[{{ $i }}][verification_method]" type="text" required @disabled(! $canEditPhase) value="{{ $crit['verification_method'] ?? '' }}" class="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             </div>
                         </div>
                     @endforeach

@@ -57,8 +57,9 @@
             </div>
 
             <div class="flex items-center justify-between text-sm">
-                <label class="inline-flex items-center gap-2 text-slate-700">
+                <label for="remember" class="inline-flex items-center gap-2 text-slate-700">
                     <input
+                        id="remember"
                         type="checkbox"
                         name="remember"
                         value="1"
