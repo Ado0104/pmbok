@@ -26,4 +26,4 @@ description: "Lista ordenada de tareas TDD para la spec 004-fase-inicio"
 
 ## Phase 6: T005 — Controlador y Vista de Interesados, Integración y Cierre
 
-- [ ] T005 Escribir pruebas Feature TDD (`StakeholderMatrixTest`) e implementar `StakeholderController`, `StoreStakeholderRequest`, `UpdateStakeholderRequest`, vista `projects/initiation/stakeholders.blade.php`, enlaces directos en `projects/show.blade.php`, ampliación de `PortfolioDemoSeeder`, actualización de `README.md`/`CLAUDE.md` y verificación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite).
+- [x] T005 Escribir pruebas Feature TDD (`StakeholderMatrixTest`) e implementar `StakeholderController`, `StoreStakeholderRequest`, `UpdateStakeholderRequest`, vista `projects/initiation/stakeholders.blade.php`, enlaces directos en `projects/show.blade.php`, ampliación de `PortfolioDemoSeeder`, actualización de `README.md`/`CLAUDE.md` y verificación integral (Pint, Larastan, PHPUnit, cobertura ≥ 80 % y Vite).

@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Initiation\ProjectCharterController;
+use App\Http\Controllers\Initiation\StakeholderController;
 use App\Http\Controllers\PhaseTransitionController;
 use App\Http\Controllers\ProjectAccessController;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,11 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::get('/proyectos/{project}/inicio/acta', [ProjectCharterController::class, 'show'])->name('projects.initiation.charter.show');
     Route::put('/proyectos/{project}/inicio/acta', [ProjectCharterController::class, 'save'])->name('projects.initiation.charter.save');
     Route::post('/proyectos/{project}/inicio/acta/aprobar', [ProjectCharterController::class, 'approve'])->name('projects.initiation.charter.approve');
+
+    Route::get('/proyectos/{project}/inicio/interesados', [StakeholderController::class, 'index'])->name('projects.initiation.stakeholders.index');
+    Route::post('/proyectos/{project}/inicio/interesados', [StakeholderController::class, 'store'])->name('projects.initiation.stakeholders.store');
+    Route::put('/proyectos/{project}/inicio/interesados/{stakeholder}', [StakeholderController::class, 'update'])->name('projects.initiation.stakeholders.update');
+    Route::delete('/proyectos/{project}/inicio/interesados/{stakeholder}', [StakeholderController::class, 'destroy'])->name('projects.initiation.stakeholders.destroy');
 
     Route::prefix('admin/proyectos')->name('admin.projects.')->group(function (): void {
         Route::get('/crear', [PortfolioController::class, 'create'])->name('create');

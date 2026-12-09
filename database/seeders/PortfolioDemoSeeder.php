@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Enums\CharterStatus;
+use App\Enums\PowerInterestLevel;
 use App\Enums\ProjectPhase;
 use App\Enums\ProjectStatus;
 use App\Models\Project;
+use App\Models\ProjectCharter;
+use App\Models\Stakeholder;
 use App\Models\User;
 use App\Services\AuditService;
 use App\Services\PortfolioService;
@@ -38,7 +42,7 @@ class PortfolioDemoSeeder extends Seeder
             /** @var User $manager */
             $manager = $managers[$index % $managers->count()];
 
-            Project::query()->firstOrCreate(
+            $project = Project::query()->firstOrCreate(
                 ['code' => $sample['code']],
                 [
                     'name' => $sample['name'],
@@ -54,6 +58,36 @@ class PortfolioDemoSeeder extends Seeder
                     'phase_transitions' => [],
                 ],
             );
+
+            if ($sample['code'] === 'PRJ-001') {
+                ProjectCharter::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey()],
+                    [
+                        'objective' => 'Digitalizar integralmente el proceso de titulación académica.',
+                        'business_justification' => 'Reducir tiempos de revisión y mejorar la trazabilidad institucional.',
+                        'high_level_scope' => 'Portal web, gestión documental y notificaciones.',
+                        'preliminary_budget' => (float) $sample['budget'],
+                        'preliminary_start_date' => '2026-10-01',
+                        'preliminary_end_date' => '2027-03-31',
+                        'sponsor_name' => 'Dirección de Tecnologías UTPL',
+                        'assumptions' => 'Disponibilidad del equipo académico.',
+                        'constraints' => 'Cumplimiento WCAG 2.2 AA.',
+                        'status' => CharterStatus::Borrador,
+                    ],
+                );
+
+                Stakeholder::query()->firstOrCreate(
+                    ['project_id' => (string) $project->getKey(), 'name' => 'Dirección Académica'],
+                    [
+                        'role' => 'Sponsor Funcional',
+                        'organization' => 'UTPL',
+                        'power_level' => PowerInterestLevel::Alto,
+                        'interest_level' => PowerInterestLevel::Alto,
+                        'engagement_strategy' => 'Comité quincenal de seguimiento.',
+                        'contact_info' => 'academica@utpl.edu.ec',
+                    ],
+                );
+            }
         }
     }
 }

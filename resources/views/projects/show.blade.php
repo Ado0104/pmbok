@@ -97,6 +97,25 @@
             </div>
         </section>
 
+        <section aria-labelledby="titulo-herramientas-inicio" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 id="titulo-herramientas-inicio" class="text-lg font-semibold text-slate-900">
+                Artefactos de la fase de Inicio (PMBOK 7)
+            </h2>
+            <p class="mt-1 text-sm text-slate-600">
+                Gestiona el Acta de Constitución, la aprobación del sponsor y la Matriz de Poder e Interés.
+            </p>
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <a href="{{ route('projects.initiation.charter.show', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Acta de Constitución y Sponsor</p>
+                    <p class="mt-1 text-xs text-slate-600">Objetivo, alcance preliminar, presupuesto y registro de conformidad.</p>
+                </a>
+                <a href="{{ route('projects.initiation.stakeholders.index', $project) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-blue-700 hover:bg-blue-50">
+                    <p class="text-sm font-semibold text-blue-900">Interesados y Matriz Poder/Interés</p>
+                    <p class="mt-1 text-xs text-slate-600">Registro de roles, cuadrantes 2×2 y estrategia de involucramiento.</p>
+                </a>
+            </div>
+        </section>
+
         <section aria-labelledby="titulo-entregables" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 id="titulo-entregables" class="text-lg font-semibold text-slate-900">
                 Entregables de la fase actual: {{ $project->current_phase->label() }}
