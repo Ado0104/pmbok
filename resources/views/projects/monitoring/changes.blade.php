@@ -94,12 +94,14 @@
                     <div class="mt-3 grid gap-2 border-t border-slate-100 pt-3 md:grid-cols-2">
                         <form method="POST" action="{{ route('projects.monitoring.changes.approve', [$project, $cr]) }}" class="flex gap-2">
                             @csrf
-                            <input name="decision_comment" type="text" placeholder="Comentario de aprobación" class="w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                            <label for="cr_approve_comment_{{ $cr->getKey() }}" class="sr-only">Comentario de aprobación</label>
+                            <input id="cr_approve_comment_{{ $cr->getKey() }}" name="decision_comment" type="text" placeholder="Comentario de aprobación" class="w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             <button type="submit" class="rounded bg-emerald-700 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-800">Aprobar cambio</button>
                         </form>
                         <form method="POST" action="{{ route('projects.monitoring.changes.reject', [$project, $cr]) }}" class="flex gap-2">
                             @csrf
-                            <input name="decision_comment" type="text" required placeholder="Motivo de rechazo" class="w-full rounded border border-slate-300 px-2 py-1 text-xs">
+                            <label for="cr_reject_comment_{{ $cr->getKey() }}" class="sr-only">Motivo de rechazo</label>
+                            <input id="cr_reject_comment_{{ $cr->getKey() }}" name="decision_comment" type="text" required placeholder="Motivo de rechazo" class="w-full rounded border border-slate-300 px-2 py-1 text-xs">
                             <button type="submit" class="rounded border border-red-300 px-3 py-1 text-xs font-semibold text-red-800 hover:bg-red-50">Rechazar</button>
                         </form>
                     </div>

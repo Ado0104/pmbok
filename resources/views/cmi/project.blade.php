@@ -157,7 +157,6 @@
                 <div class="mt-4 mx-auto max-w-xs">
                     <canvas
                         aria-label="Gráfica de entregables obligatorios completos frente a pendientes"
-                        role="img"
                         data-chart='@json($deliverablesChart)'
                     ></canvas>
                 </div>
@@ -171,7 +170,7 @@
                     <p class="mt-3 text-sm text-slate-600">Aún no existen cortes EVM históricos registrados para trazar tendencia.</p>
                 @else
                     <div class="mt-4">
-                        <canvas aria-label="Tendencia histórica de CPI y SPI por fecha de corte" role="img" data-chart='@json($trendChart)'></canvas>
+                        <canvas aria-label="Tendencia histórica de CPI y SPI por fecha de corte" data-chart='@json($trendChart)'></canvas>
                     </div>
                 @endif
             </section>

@@ -77,7 +77,8 @@
                 @if ($canEdit && $deliverable->status->value === 'en_trabajo')
                     <form method="POST" action="{{ route('projects.execution.deliverables.submit', [$project, $deliverable]) }}" class="mt-3 flex flex-wrap gap-2">
                         @csrf
-                        <input name="client_name" type="text" required placeholder="Nombre del representante del cliente" value="{{ $project->sponsor_name ?? '' }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs">
+                        <label for="del_submit_client_{{ $deliverable->getKey() }}" class="sr-only">Nombre del representante del cliente</label>
+                        <input id="del_submit_client_{{ $deliverable->getKey() }}" name="client_name" type="text" required placeholder="Nombre del representante del cliente" value="{{ $project->sponsor_name ?? '' }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs">
                         <button type="submit" class="rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800">Presentar al cliente</button>
                     </form>
                 @endif

@@ -139,21 +139,21 @@
                 <section aria-labelledby="titulo-dist-fase" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                     <h2 id="titulo-dist-fase" class="text-base font-semibold text-slate-900">Distribución por fase PMBOK 7</h2>
                     <div class="mt-4">
-                        <canvas aria-label="Gráfica de barras de proyectos por fase" role="img" data-chart='@json($phaseChart)'></canvas>
+                        <canvas aria-label="Gráfica de barras de proyectos por fase" data-chart='@json($phaseChart)'></canvas>
                     </div>
                 </section>
 
                 <section aria-labelledby="titulo-dist-salud" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                     <h2 id="titulo-dist-salud" class="text-base font-semibold text-slate-900">Estado de salud del portafolio</h2>
                     <div class="mt-4 mx-auto max-w-xs">
-                        <canvas aria-label="Gráfica de salud del portafolio en verde, amarillo y rojo" role="img" data-chart='@json($signalChart)'></canvas>
+                        <canvas aria-label="Gráfica de salud del portafolio en verde, amarillo y rojo" data-chart='@json($signalChart)'></canvas>
                     </div>
                 </section>
 
                 <section aria-labelledby="titulo-presupuesto-ejecutado" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                     <h2 id="titulo-presupuesto-ejecutado" class="text-base font-semibold text-slate-900">Presupuesto BAC vs. Ejecutado</h2>
                     <div class="mt-4">
-                        <canvas aria-label="Gráfica comparativa de presupuesto planificado frente a ejecutado" role="img" data-chart='@json($budgetChart)'></canvas>
+                        <canvas aria-label="Gráfica comparativa de presupuesto planificado frente a ejecutado" data-chart='@json($budgetChart)'></canvas>
                     </div>
                 </section>
             </div>

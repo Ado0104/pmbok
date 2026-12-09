@@ -79,7 +79,7 @@ class EvmService
         $cv = round($ev - $ac, 2);
         $sv = round($ev - $pv, 2);
 
-        $cpiRaw = $ac > 0.0 ? ($ev / $ac) : ($ev > 0.0 ? 1.0 : 1.0);
+        $cpiRaw = $ac > 0.0 ? ($ev / $ac) : 1.0;
         $spiRaw = $pv > 0.0 ? ($ev / $pv) : 1.0;
 
         $cpi = round($cpiRaw, 4);

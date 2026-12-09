@@ -28,7 +28,6 @@
                     type="email"
                     value="{{ old('email') }}"
                     required
-                    autofocus
                     autocomplete="email"
                     @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
                     class="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-blue-700"
