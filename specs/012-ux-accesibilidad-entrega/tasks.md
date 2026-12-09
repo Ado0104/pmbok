@@ -14,4 +14,4 @@ description: "Lista ordenada de tareas TDD para la spec 012-ux-accesibilidad-ent
 
 ## Phase 3: T002 — Documentación de Arquitectura, Modelo MongoDB, Guías de Uso y Cierre Final
 
-- [ ] T002 Redactar `docs/ARQUITECTURA-Y-MODELO-DATOS.md`, `docs/AUDITORIA-UX-WCAG.md`, `docs/GUIA-DE-USO.md`, actualizar `README.md` y `CLAUDE.md` finales, y ejecutar verificación completa (Pint, Larastan, PHPUnit, cobertura ≥ 80 %, `PortfolioDemoSeeder` y Vite).
+- [x] T002 Redactar `docs/ARQUITECTURA-Y-MODELO-DATOS.md`, `docs/AUDITORIA-UX-WCAG.md`, `docs/GUIA-DE-USO.md`, actualizar `README.md` y `CLAUDE.md` finales, y ejecutar verificación completa (Pint, Larastan, PHPUnit, cobertura ≥ 80 %, `PortfolioDemoSeeder` y Vite).

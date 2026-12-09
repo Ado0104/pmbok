@@ -4,26 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado del proyecto
 
-Proyecto académico (UTPL) de gestión de proyectos. **Iteración 1 (Specs `001`–`005`)** en `iteracion-1-mvp`; **Iteración 2 (Specs `006`–`007`)** en `iteracion-2-planificar-ejecutar`; **Iteración 3 (Specs `008`–`009`) completada** en `iteracion-3-controlar-cerrar`:
-- **Spec `001-base-y-ci`:** esqueleto Laravel 12 MVC con MongoDB (`mongodb/laravel-mongodb`), Blade + Tailwind CSS v4, `HealthCheckService` (`/`, `/health`), Docker Compose y pipeline CI en `.github/workflows/ci-pr.yml`.
-- **Spec `002-usuarios-roles`:** autenticación, recuperación de contraseña, roles `Superadmin` y `Administrador`, gestión de usuarios, aislamiento por proyecto (`ProjectPolicy`) y bitácora de auditoría (`AuditService` / `/auditoria`).
-- **Spec `003-portafolio-fases`:** CRUD de portafolio y asignación de gerentes (`PortfolioService`), plantillas configurables de entregables con dominios PMBOK 7 (`PhaseTemplateService`), motor estricto de 5 fases y aprobaciones (`PhaseEngineService`) y vista guiada de ciclo de vida.
-- **Spec `004-fase-inicio`:** Acta de Constitución auditada y aprobación del sponsor (`InitiationCharterService`), registro de interesados y matriz 2×2 Poder/Interés (`StakeholderService`) sincronizados con los entregables obligatorios de Inicio.
-- **Spec `005-cmi-basico`:** CMI básico de proyecto y de portafolio (`CmiService`, `CmiPolicy`, `CmiController`) con semáforos por umbrales por defecto y gráficas `Chart.js`.
-- **Spec `006-fase-planificacion`:** enfoque (`predictivo`/`agil`/`hibrido`), alcance EDT/Backlog, cronograma con diagrama de Gantt, presupuesto por partidas (BAC), matriz RACI, comunicaciones, calidad, registro de riesgos con severidad (`RiskService`) y congelación inmutable de líneas base `v1` (`PlanningService`, `BaselineVersion`).
-- **Spec `007-fase-ejecucion`:** tablero Kanban con horas y costos reales `AC` (`ExecutionTaskService`), incidentes por prioridad/origen (`IncidentService`) y aceptación de entregables ante el cliente con retorno automático a trabajo si se rechazan (`ExecutionDeliverableService`).
-- **Spec `008-seguimiento-control`:** cálculo EVM completo (`PV`, `EV`, `AC`, `CV`, `SV`, `CPI`, `SPI`, `EAC`, `ETC`, `VAC`) en `EvmService`, solicitudes de cambio con versionado de `BaselineVersion` (`ChangeRequestService`) y lecciones aprendidas (`LessonLearnedService`).
-- **Spec `009-fase-cierre`:** validación estricta de cierre sin entregables ni cambios pendientes, informe comparativo contra líneas base, archivo en solo lectura y repositorio organizacional de lecciones (`/lecciones-aprendidas`) vía `ProjectClosureService`.
-- **Spec `010-cmi-completo`:** Balanced Scorecard completo de 4 perspectivas, umbrales configurables (`KpiThresholdService`), tendencias EVM en `Chart.js`, ranking de salud, presupuesto BAC vs. AC y exportación a PDF y Excel (`.xlsx`) en `CmiExportService`.
-- **Spec `011-observabilidad`:** exporter Prometheus `/metrics` (`TelemetryService`, `CollectHttpMetrics`), prueba de carga (`scripts/load-test.php`), entorno efímero y reporte en PR (`ci-pr.yml`), alertas y paneles Grafana en `monitoring/` + `docker-compose.yml`.
-- Especificaciones SDD gestionadas con Spec Kit en `.specify/` y `specs/`.
+Proyecto académico (UTPL) de gestión de proyectos alineado a **PMBOK 7.ª edición** con el roadmap completo **Specs `001`–`012`** implementado en 4 iteraciones:
+- **Iteración 1 (`iteracion-1-mvp`):** Specs `001-base-y-ci`, `002-usuarios-roles`, `003-portafolio-fases`, `004-fase-inicio`, `005-cmi-basico`.
+- **Iteración 2 (`iteracion-2-planificar-ejecutar`):** Specs `006-fase-planificacion` (enfoque, EDT/Backlog, Gantt, BAC, RACI, comunicaciones, calidad, riesgos y líneas base congeladas `v1`) y `007-fase-ejecucion` (Kanban, horas/costos reales `AC`, incidentes y aceptación/rechazo de entregables).
+- **Iteración 3 (`iteracion-3-controlar-cerrar`):** Specs `008-seguimiento-control` (EVM completo, solicitudes de cambio con versionado de `BaselineVersion` y lecciones aprendidas) y `009-fase-cierre` (precondiciones estrictas de cierre, informe final, archivado en solo lectura y `/lecciones-aprendidas`).
+- **Iteración 4 (`iteracion-4-gestion-operacion`):** Specs `010-cmi-completo` (BSC 4 perspectivas, umbrales `KpiThresholdService`, ranking, BAC vs. AC y exportación PDF/XLSX), `011-observabilidad` (`/metrics` Prometheus, alertas, Grafana, `load-test.php` en CI/CD y `deploy-main.yml`) y `012-ux-accesibilidad-entrega` (auditoría automatizada WCAG 2.2 AA / Nielsen y documentación en `docs/`).
 
-## Comandos principales (dentro de Docker Compose)
+## Comandos principales
 
 ```bash
 docker compose up -d --build
 docker compose exec app ./vendor/bin/pint --test
-docker compose exec app ./vendor/bin/phpstan analyse
+docker compose exec app ./vendor/bin/phpstan analyse --memory-limit=512M
 docker compose exec app ./vendor/bin/phpunit --coverage-clover build/logs/clover.xml
 docker compose exec app php scripts/check-coverage.php 80
 ```
@@ -35,11 +27,3 @@ Todos los entregables de gestión de proyectos siguen la **7.ª edición del PMB
 ## Skills del proyecto
 
 Las skills viven en `.claude/skills/` (`skills-lock.json` fija el origen de las instaladas externamente y Spec Kit gestiona las `speckit-*`). No edites a mano las carpetas de skills: reinstala o actualiza con el CLI correspondiente.
-
-| Skill | Origen | Uso |
-|---|---|---|
-| `pmbok-project-management` | zzafergok/skills | Inicio, planificación, riesgos, cambios, seguimiento y cierre de proyectos |
-| `senior-architect` | alirezarezvani/claude-skills | Decisiones de arquitectura, ADRs, diagramas Mermaid (incluye scripts Python en `scripts/`) |
-| `modern-web-guidance` | GoogleChrome/modern-web-guidance | Buenas prácticas actuales de HTML/CSS/JS del lado del cliente |
-| `chrome-extensions` | GoogleChrome/modern-web-guidance | Extensiones de Chrome con Manifest V3 |
-| `speckit-*` | github/spec-kit | Flujo SDD (`constitution`, `specify`, `clarify`, `plan`, `checklist`, `tasks`, `analyze`, `implement`) |
