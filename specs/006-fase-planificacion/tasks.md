@@ -14,7 +14,7 @@ description: "Lista ordenada de tareas TDD para la spec 006-fase-planificacion"
 
 ## Phase 3: T002 — Servicios de Planificación, Líneas Base y Riesgos
 
-- [ ] T002 Escribir pruebas TDD (`PlanningServiceTest`, `RiskServiceTest`) e implementar `PlanningService` y `RiskService` (enfoque/EDT/backlog, cronograma Gantt, presupuesto BAC, RACI, comunicaciones, calidad, severidad `probabilidad × impacto`, congelación inmutable `v1`, auditoría y sincronización `PLA-ENFOQUE`, `PLA-CRONOGRAMA-COSTOS`, `PLA-RACI-RIESGOS`).
+- [x] T002 Escribir pruebas TDD (`PlanningServiceTest`, `RiskServiceTest`) e implementar `PlanningService` y `RiskService` (enfoque/EDT/backlog, cronograma Gantt, presupuesto BAC, RACI, comunicaciones, calidad, severidad `probabilidad × impacto`, congelación inmutable `v1`, auditoría y sincronización `PLA-ENFOQUE`, `PLA-CRONOGRAMA-COSTOS`, `PLA-RACI-RIESGOS`).
 
 ## Phase 4: T003 — Controladores, Form Requests y Rutas Protegidas
 
