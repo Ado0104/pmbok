@@ -18,7 +18,7 @@ description: "Lista ordenada de tareas TDD para la spec 008-seguimiento-control"
 
 ## Phase 4: T003 — Controladores, Form Requests y Rutas
 
-- [ ] T003 Escribir pruebas Feature TDD (`MonitoringWorkflowTest`) e implementar `EvmController`, `ChangeRequestController`, `LessonLearnedController`, sus Form Requests y rutas en `routes/web.php`.
+- [x] T003 Escribir pruebas Feature TDD (`MonitoringWorkflowTest`) e implementar `EvmController`, `ChangeRequestController`, `LessonLearnedController`, sus Form Requests y rutas en `routes/web.php`.
 
 ## Phase 5: T004 — Vistas EVM/Cambios/Lecciones, Demo Seeder y Cierre
 

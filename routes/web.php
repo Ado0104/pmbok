@@ -15,6 +15,9 @@ use App\Http\Controllers\Execution\KanbanTaskController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Initiation\ProjectCharterController;
 use App\Http\Controllers\Initiation\StakeholderController;
+use App\Http\Controllers\Monitoring\ChangeRequestController;
+use App\Http\Controllers\Monitoring\EvmController;
+use App\Http\Controllers\Monitoring\LessonLearnedController;
 use App\Http\Controllers\PhaseTransitionController;
 use App\Http\Controllers\Planning\PlanningController;
 use App\Http\Controllers\Planning\RiskController;
@@ -80,6 +83,17 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('/proyectos/{project}/ejecucion/entregables', [ExecutionDeliverableController::class, 'store'])->name('projects.execution.deliverables.store');
     Route::post('/proyectos/{project}/ejecucion/entregables/{deliverable}/presentar', [ExecutionDeliverableController::class, 'submit'])->name('projects.execution.deliverables.submit');
     Route::post('/proyectos/{project}/ejecucion/entregables/{deliverable}/decidir', [ExecutionDeliverableController::class, 'decide'])->name('projects.execution.deliverables.decide');
+
+    Route::get('/proyectos/{project}/control/evm', [EvmController::class, 'index'])->name('projects.monitoring.evm.index');
+    Route::post('/proyectos/{project}/control/evm', [EvmController::class, 'store'])->name('projects.monitoring.evm.store');
+
+    Route::get('/proyectos/{project}/control/cambios', [ChangeRequestController::class, 'index'])->name('projects.monitoring.changes.index');
+    Route::post('/proyectos/{project}/control/cambios', [ChangeRequestController::class, 'store'])->name('projects.monitoring.changes.store');
+    Route::post('/proyectos/{project}/control/cambios/{changeRequest}/aprobar', [ChangeRequestController::class, 'approve'])->name('projects.monitoring.changes.approve');
+    Route::post('/proyectos/{project}/control/cambios/{changeRequest}/rechazar', [ChangeRequestController::class, 'reject'])->name('projects.monitoring.changes.reject');
+
+    Route::get('/proyectos/{project}/control/lecciones', [LessonLearnedController::class, 'index'])->name('projects.monitoring.lessons.index');
+    Route::post('/proyectos/{project}/control/lecciones', [LessonLearnedController::class, 'store'])->name('projects.monitoring.lessons.store');
 
     Route::prefix('admin/proyectos')->name('admin.projects.')->group(function (): void {
         Route::get('/crear', [PortfolioController::class, 'create'])->name('create');
