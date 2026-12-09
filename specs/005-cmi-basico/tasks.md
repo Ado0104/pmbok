@@ -10,7 +10,7 @@ description: "Lista ordenada de tareas TDD para la spec 005-cmi-basico"
 
 ## Phase 2: T001 — Semáforo, Policy y Motor de Cálculo CMI
 
-- [ ] T001 Escribir pruebas TDD (`CmiPolicyTest`, `CmiServiceTest`) e implementar enum `HealthSignal`, `CmiPolicy` y `CmiService` (días en fase, entregables completos/pendientes, semáforo por umbrales por defecto y agregación de portafolio).
+- [x] T001 Escribir pruebas TDD (`CmiPolicyTest`, `CmiServiceTest`) e implementar enum `HealthSignal`, `CmiPolicy` y `CmiService` (días en fase, entregables completos/pendientes, semáforo por umbrales por defecto y agregación de portafolio).
 
 ## Phase 3: T002 — Chart.js, Controlador y Rutas Protegidas
 

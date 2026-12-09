@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Enums\ProjectPhase;
 use App\Enums\ProjectStatus;
+use Illuminate\Support\Carbon;
 use MongoDB\Laravel\Eloquent\Builder;
 use MongoDB\Laravel\Eloquent\Model;
 use MongoDB\Laravel\Relations\BelongsTo;
@@ -24,6 +25,10 @@ use MongoDB\Laravel\Relations\BelongsTo;
  * @property float|null $budget_preliminary
  * @property array<string, array<string, mixed>>|null $phases
  * @property array<int, array<string, mixed>>|null $phase_transitions
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  */
 class Project extends Model
 {
