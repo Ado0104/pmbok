@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\Closure\ProjectClosureController;
 use App\Http\Controllers\CmiController;
 use App\Http\Controllers\Execution\ExecutionDeliverableController;
 use App\Http\Controllers\Execution\IncidentController;
@@ -94,6 +95,11 @@ Route::middleware(['auth', 'active'])->group(function (): void {
 
     Route::get('/proyectos/{project}/control/lecciones', [LessonLearnedController::class, 'index'])->name('projects.monitoring.lessons.index');
     Route::post('/proyectos/{project}/control/lecciones', [LessonLearnedController::class, 'store'])->name('projects.monitoring.lessons.store');
+
+    Route::get('/proyectos/{project}/cierre', [ProjectClosureController::class, 'show'])->name('projects.closure.show');
+    Route::put('/proyectos/{project}/cierre', [ProjectClosureController::class, 'save'])->name('projects.closure.save');
+    Route::post('/proyectos/{project}/cierre/aprobar', [ProjectClosureController::class, 'approve'])->name('projects.closure.approve');
+    Route::get('/lecciones-aprendidas', [ProjectClosureController::class, 'organizationalLessons'])->name('lessons.organizational');
 
     Route::prefix('admin/proyectos')->name('admin.projects.')->group(function (): void {
         Route::get('/crear', [PortfolioController::class, 'create'])->name('create');

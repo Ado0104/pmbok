@@ -14,7 +14,7 @@ description: "Lista ordenada de tareas TDD para la spec 009-fase-cierre"
 
 ## Phase 3: T002 — Controlador, Form Requests, Rutas y Pruebas Feature
 
-- [ ] T002 Escribir pruebas Feature TDD (`ProjectClosureWorkflowTest`) e implementar `ProjectClosureController`, `SaveProjectClosureRequest`, `ApproveClosureRequest` y rutas `/proyectos/{project}/cierre` y `/lecciones-aprendidas`.
+- [x] T002 Escribir pruebas Feature TDD (`ProjectClosureWorkflowTest`) e implementar `ProjectClosureController`, `SaveProjectClosureRequest`, `ApproveClosureRequest` y rutas `/proyectos/{project}/cierre` y `/lecciones-aprendidas`.
 
 ## Phase 4: T003 — Vistas Accesibles de Cierre y Lecciones, Demo Seeder y Cierre Iteración 3
 
