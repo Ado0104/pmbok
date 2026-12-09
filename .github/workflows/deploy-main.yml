@@ -1,0 +1,26 @@
+name: Despliegue y Monitoreo en Main
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-verify-stack:
+    name: Build imagen y validación de observabilidad
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Validar sintaxis Docker Compose (incluyendo Prometheus y Grafana)
+        run: docker compose config --quiet
+
+      - name: Construir imagen de la aplicación
+        run: docker build -f docker/php/Dockerfile -t pmbok-gestor:${{ github.sha }} .
+
+      - name: Verificar dashboard Grafana y reglas de alerta Prometheus
+        run: |
+          jq empty monitoring/grafana/dashboards/pmbok-observability.json
+          test -f monitoring/prometheus/prometheus.yml
+          test -f monitoring/prometheus/alert-rules.yml

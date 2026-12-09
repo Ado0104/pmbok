@@ -1,0 +1,301 @@
+name: Pipeline de Calidad PR
+
+on:
+  pull_request:
+    branches:
+      - main
+      - 'iteracion-*'
+  push:
+    branches:
+      - main
+      - 'iteracion-*'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  static-analysis:
+    name: 1. Build y análisis estático
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.4 con MongoDB y PCOV
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mongodb, pcov, zip
+          coverage: pcov
+
+      - name: Instalar dependencias PHP
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Configurar Node.js 22 y compilar assets
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci && npm run build
+
+      - name: Verificar formato con Laravel Pint
+        run: ./vendor/bin/pint --test
+
+      - name: Análisis estático con Larastan
+        run: ./vendor/bin/phpstan analyse --memory-limit=512M
+
+  tests:
+    name: 2. Tests y cobertura
+    runs-on: ubuntu-latest
+    needs: static-analysis
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.4 con MongoDB y PCOV
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mongodb, pcov, zip
+          coverage: pcov
+
+      - name: Instalar dependencias PHP
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Configurar .env de pruebas
+        run: cp .env.example .env
+
+      - name: Ejecutar PHPUnit con cobertura
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017
+          MONGODB_DATABASE: pmbok_gestor_test
+        run: |
+          mkdir -p build/logs
+          ./vendor/bin/phpunit --configuration phpunit.xml.dist \
+            --coverage-clover build/logs/clover.xml \
+            --log-junit build/logs/junit.xml
+
+      - name: Validar cobertura mínima (80% en Services/Policies)
+        run: php scripts/check-coverage.php 80
+
+      - name: Publicar artefactos de pruebas y cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-test-reports
+          path: build/logs/
+          if-no-files-found: warn
+
+  sonarqube:
+    name: 3. SonarQube Quality Gate
+    runs-on: ubuntu-latest
+    needs: tests
+    if: github.event_name == 'pull_request' || github.ref_name == 'main'
+    outputs:
+      gate_status: ${{ steps.qg.outputs.quality-gate-status || 'FAILED' }}
+      sonar_url: ${{ steps.meta.outputs.sonar_url }}
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descargar reportes de pruebas y cobertura
+        uses: actions/download-artifact@v4
+        with:
+          name: ci-test-reports
+          path: build/logs
+
+      - name: Resolver configuración de SonarQube
+        id: meta
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL || secrets.SONAR_HOST_URL }}
+        run: |
+          HOST="${SONAR_HOST_URL:-https://sonarcloud.io}"
+          HOST="${HOST%/}"
+          echo "host_url=${HOST}" >> "$GITHUB_OUTPUT"
+          echo "sonar_url=${HOST}/dashboard?id=Ado0104_pmbok" >> "$GITHUB_OUTPUT"
+          if [ -z "${SONAR_TOKEN}" ]; then
+            echo "Falta el secreto SONAR_TOKEN para ejecutar el análisis de SonarQube." >&2
+            exit 1
+          fi
+
+      - name: Ejecutar análisis SonarQube
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ steps.meta.outputs.host_url }}
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION || 'ado0104' }}
+
+      - name: Evaluar Quality Gate (bloqueante)
+        id: qg
+        uses: SonarSource/sonarqube-quality-gate-action@v1
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ steps.meta.outputs.host_url }}
+
+  observability:
+    name: 3b. Entorno efímero, carga y Prometheus
+    runs-on: ubuntu-latest
+    needs: tests
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.4 con MongoDB
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mongodb, zip
+
+      - name: Instalar dependencias PHP y Node
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci && npm run build
+          cp .env.example .env
+
+      - name: Levantar entorno efímero y ejecutar prueba de carga
+        env:
+          APP_KEY: base64:Q2lUZXN0S2V5U2VndXJhMTIzNDU2Nzg5MDEyMzQ1Njc=
+          MONGODB_URI: mongodb://127.0.0.1:27017
+          MONGODB_DATABASE: pmbok_gestor_ci
+        run: |
+          php artisan mongodb:ensure-indexes
+          php artisan serve --host=127.0.0.1 --port=8000 > /tmp/server.log 2>&1 &
+          SERVER_PID=$!
+          sleep 3
+          php scripts/load-test.php http://127.0.0.1:8000 50
+          kill $SERVER_PID || true
+
+      - name: Publicar métricas de observabilidad
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-observability
+          path: build/logs/observability-summary.json
+          if-no-files-found: warn
+
+  pr-comment:
+    name: 4. Comentario automático en PR
+    runs-on: ubuntu-latest
+    needs: [static-analysis, tests, sonarqube, observability]
+    if: always() && github.event_name == 'pull_request'
+    steps:
+      - name: Descargar reportes si existen
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ci-test-reports
+          path: build/logs
+
+      - name: Descargar métricas de observabilidad si existen
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ci-observability
+          path: build/logs
+
+      - name: Publicar o actualizar resumen en el Pull Request
+        uses: actions/github-script@v7
+        env:
+          STATIC_RESULT: ${{ needs.static-analysis.result }}
+          TESTS_RESULT: ${{ needs.tests.result }}
+          SONAR_RESULT: ${{ needs.sonarqube.result }}
+          OBS_RESULT: ${{ needs.observability.result }}
+          GATE_STATUS: ${{ needs.sonarqube.outputs.gate_status }}
+          SONAR_URL: ${{ needs.sonarqube.outputs.sonar_url }}
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- pmbok-ci-summary -->';
+
+            let summary = {
+              tests: { total: 0, passed: 0, failures: 0, errors: 0, skipped: 0 },
+              coverage: { global_percent: 'N/D', critical_percent: 'N/D', threshold_percent: 80 }
+            };
+            let obs = {
+              p95_ms: 'N/D',
+              error_rate_percent: 'N/D',
+              rps: 'N/D',
+              memory_mb: 'N/D',
+              dashboard_path: 'monitoring/grafana/dashboards/pmbok-observability.json'
+            };
+
+            if (fs.existsSync('build/logs/ci-summary.json')) {
+              summary = JSON.parse(fs.readFileSync('build/logs/ci-summary.json', 'utf8'));
+            }
+            if (fs.existsSync('build/logs/observability-summary.json')) {
+              obs = JSON.parse(fs.readFileSync('build/logs/observability-summary.json', 'utf8'));
+            }
+
+            const staticResult = process.env.STATIC_RESULT || 'skipped';
+            const testsResult = process.env.TESTS_RESULT || 'skipped';
+            const sonarResult = process.env.SONAR_RESULT || 'skipped';
+            const obsResult = process.env.OBS_RESULT || 'skipped';
+            const gateStatus = process.env.GATE_STATUS || (sonarResult === 'success' ? 'PASSED' : 'FAILED / PENDIENTE');
+            const sonarUrl = process.env.SONAR_URL || 'https://sonarcloud.io/dashboard?id=Ado0104_pmbok';
+
+            const body = [
+              marker,
+              '## Resumen automático de calidad y observabilidad (CI/CD)',
+              '',
+              '| Etapa | Estado | Detalle |',
+              '|---|---|---|',
+              `| Build y análisis estático (Pint + Larastan) | \`${staticResult}\` | Estilo Laravel y PHPStan nivel 5 |`,
+              `| Tests y cobertura | \`${testsResult}\` | ${summary.tests.passed}/${summary.tests.total} aprobadas (fallos: ${summary.tests.failures}, errores: ${summary.tests.errors}) |`,
+              `| Cobertura global / Services & Policies | \`${summary.coverage.global_percent}%\` / \`${summary.coverage.critical_percent}%\` | Mínimo requerido en Services/Policies: ${summary.coverage.threshold_percent}% |`,
+              `| SonarQube Quality Gate | \`${gateStatus}\` (${sonarResult}) | [Ver detalle en SonarQube](${sonarUrl}) |`,
+              `| Monitoreo Prometheus & Carga | \`${obsResult}\` | p95: \`${obs.p95_ms} ms\` · Errores: \`${obs.error_rate_percent}%\` · RPS: \`${obs.rps}\` · Mem: \`${obs.memory_mb} MB\` |`,
+              '',
+              `Panel Grafana versionado: [\`${obs.dashboard_path}\`](../blob/${context.payload.pull_request?.head?.ref || 'main'}/${obs.dashboard_path})`,
+            ].join('\n');
+
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+            });
+
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body,
+              });
+            }
