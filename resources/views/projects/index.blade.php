@@ -123,6 +123,9 @@
                                         <a href="{{ route('projects.show', $project) }}" class="font-medium text-blue-800 underline hover:text-blue-900">
                                             Abrir proyecto
                                         </a>
+                                        <a href="{{ route('projects.cmi', $project) }}" class="font-medium text-emerald-800 underline hover:text-emerald-950">
+                                            CMI
+                                        </a>
                                         @if ($isSuperadmin)
                                             <a href="{{ route('admin.projects.edit', $project) }}" class="font-medium text-slate-700 underline hover:text-slate-900">
                                                 Editar

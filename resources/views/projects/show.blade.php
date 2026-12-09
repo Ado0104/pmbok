@@ -20,6 +20,9 @@
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('projects.cmi', $project) }}" class="inline-flex rounded-lg bg-blue-800 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-900">
+                    Ver CMI del proyecto
+                </a>
                 <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold {{ $readOnly ? 'bg-slate-200 text-slate-800' : 'bg-blue-100 text-blue-900' }}">
                     {{ $readOnly ? 'Solo lectura (PMO)' : 'Gestión asignada' }}
                 </span>

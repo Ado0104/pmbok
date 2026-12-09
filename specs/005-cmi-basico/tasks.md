@@ -18,7 +18,7 @@ description: "Lista ordenada de tareas TDD para la spec 005-cmi-basico"
 
 ## Phase 4: T003 — Vistas CMI Accesibles y Enlaces de Navegación
 
-- [ ] T003 Escribir pruebas Feature de renderizado (`CmiViewsTest`) e implementar `resources/views/cmi/project.blade.php` y `resources/views/cmi/portfolio.blade.php` (WCAG 2.2 AA en español con gráficas Chart.js y tablas resumen) más enlaces en `layouts/app.blade.php`, `projects/index.blade.php` y `projects/show.blade.php`.
+- [x] T003 Escribir pruebas Feature de renderizado (`CmiViewsTest`) e implementar `resources/views/cmi/project.blade.php` y `resources/views/cmi/portfolio.blade.php` (WCAG 2.2 AA en español con gráficas Chart.js y tablas resumen) más enlaces en `layouts/app.blade.php`, `projects/index.blade.php` y `projects/show.blade.php`.
 
 ## Phase 5: T004 — Datos Demo Variados y Cierre del MVP
 

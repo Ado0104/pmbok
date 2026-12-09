@@ -81,7 +81,7 @@ class CmiAccessTest extends TestCase
         $this->actingAs($this->pmo)
             ->get('/cmi/portafolio')
             ->assertStatus(200)
-            ->assertSee('CMI del Portafolio');
+            ->assertSee('Cuadro de Mando Integral del Portafolio');
 
         $this->actingAs($this->pmo)
             ->get("/proyectos/{$this->projectA->getKey()}/cmi")
