@@ -22,7 +22,7 @@ description: "Lista ordenada de tareas TDD para la spec 004-fase-inicio"
 
 ## Phase 5: T004 — Controladores, Form Requests y Vista de Acta + Sponsor
 
-- [ ] T004 Escribir pruebas Feature TDD (`ProjectCharterTest`) e implementar `ProjectCharterController`, `SaveCharterRequest`, `ApproveCharterRequest` y vista WCAG 2.2 AA `projects/initiation/charter.blade.php`.
+- [x] T004 Escribir pruebas Feature TDD (`ProjectCharterTest`) e implementar `ProjectCharterController`, `SaveCharterRequest`, `ApproveCharterRequest` y vista WCAG 2.2 AA `projects/initiation/charter.blade.php`.
 
 ## Phase 6: T005 — Controlador y Vista de Interesados, Integración y Cierre
 

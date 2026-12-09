@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\Initiation\ProjectCharterController;
 use App\Http\Controllers\PhaseTransitionController;
 use App\Http\Controllers\ProjectAccessController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,10 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('/proyectos/{project}/fase/aprobar', [PhaseTransitionController::class, 'approve'])->name('projects.phase.approve');
     Route::post('/proyectos/{project}/fase/rechazar', [PhaseTransitionController::class, 'reject'])->name('projects.phase.reject');
     Route::post('/proyectos/{project}/fase/reabrir', [PhaseTransitionController::class, 'reopen'])->name('projects.phase.reopen');
+
+    Route::get('/proyectos/{project}/inicio/acta', [ProjectCharterController::class, 'show'])->name('projects.initiation.charter.show');
+    Route::put('/proyectos/{project}/inicio/acta', [ProjectCharterController::class, 'save'])->name('projects.initiation.charter.save');
+    Route::post('/proyectos/{project}/inicio/acta/aprobar', [ProjectCharterController::class, 'approve'])->name('projects.initiation.charter.approve');
 
     Route::prefix('admin/proyectos')->name('admin.projects.')->group(function (): void {
         Route::get('/crear', [PortfolioController::class, 'create'])->name('create');
