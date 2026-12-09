@@ -14,7 +14,7 @@ description: "Lista ordenada de tareas TDD para la spec 004-fase-inicio"
 
 ## Phase 3: T002 — Servicio de Acta de Constitución y Aprobación del Sponsor
 
-- [ ] T002 Escribir pruebas TDD (`InitiationCharterServiceTest`) e implementar `PhaseEngineService::syncDeliverable()` e `InitiationCharterService` (guardado auditado, invalidación de aprobación al editar y aprobación formal del sponsor).
+- [x] T002 Escribir pruebas TDD (`InitiationCharterServiceTest`) e implementar `PhaseEngineService::syncDeliverable()` e `InitiationCharterService` (guardado auditado, invalidación de aprobación al editar y aprobación formal del sponsor).
 
 ## Phase 4: T003 — Servicio de Interesados y Matriz Poder/Interés
 

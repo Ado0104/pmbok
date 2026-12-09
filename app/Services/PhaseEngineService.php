@@ -92,6 +92,46 @@ class PhaseEngineService
         User $actor,
         Request $request,
     ): Project {
+        return $this->updatePhaseDeliverable(
+            $project,
+            $project->current_phase,
+            $deliverableCode,
+            $completed,
+            $evidenceNote,
+            $actor,
+            $request,
+        );
+    }
+
+    public function syncDeliverable(
+        Project $project,
+        ProjectPhase $phase,
+        string $deliverableCode,
+        bool $completed,
+        ?string $evidenceNote,
+        User $actor,
+        Request $request,
+    ): Project {
+        return $this->updatePhaseDeliverable(
+            $project,
+            $phase,
+            $deliverableCode,
+            $completed,
+            $evidenceNote,
+            $actor,
+            $request,
+        );
+    }
+
+    private function updatePhaseDeliverable(
+        Project $project,
+        ProjectPhase $phase,
+        string $deliverableCode,
+        bool $completed,
+        ?string $evidenceNote,
+        User $actor,
+        Request $request,
+    ): Project {
         $this->ensureInitialized($project);
 
         if ($project->status === ProjectStatus::Cerrado) {
@@ -102,7 +142,7 @@ class PhaseEngineService
             throw new DomainException('Existe una solicitud de paso pendiente de aprobación; no puedes modificar entregables ahora.');
         }
 
-        $phaseKey = $project->current_phase->value;
+        $phaseKey = $phase->value;
         $phases = $project->phases ?? [];
         $deliverables = $phases[$phaseKey]['deliverables'] ?? [];
         $normalizedCode = mb_strtoupper(trim($deliverableCode));
@@ -137,7 +177,7 @@ class PhaseEngineService
         }
 
         if (! $found) {
-            throw new DomainException("El entregable '{$normalizedCode}' no existe en la fase actual.");
+            throw new DomainException("El entregable '{$normalizedCode}' no existe en la fase {$phase->label()}.");
         }
 
         $phases[$phaseKey]['deliverables'] = $deliverables;
