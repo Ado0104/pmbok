@@ -10,7 +10,7 @@ description: "Lista ordenada de tareas TDD para la spec 011-observabilidad"
 
 ## Phase 2: T001 — `TelemetryService`, Middleware HTTP, `/metrics` y Pruebas TDD
 
-- [ ] T001 Escribir pruebas TDD (`TelemetryServiceTest`, `MetricsEndpointTest`) e implementar `TelemetryService` (histograma p95, error rate, memoria, evaluación de alertas), `CollectHttpMetrics` middleware, `MetricsController` y ruta `GET /metrics`.
+- [x] T001 Escribir pruebas TDD (`TelemetryServiceTest`, `MetricsEndpointTest`) e implementar `TelemetryService` (histograma p95, error rate, memoria, evaluación de alertas), `CollectHttpMetrics` middleware, `MetricsController` y ruta `GET /metrics`.
 
 ## Phase 3: T002 — Prometheus, Alertas, Grafana Dashboard y Docker Compose
 

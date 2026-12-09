@@ -17,6 +17,7 @@ use App\Http\Controllers\Execution\KanbanTaskController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Initiation\ProjectCharterController;
 use App\Http\Controllers\Initiation\StakeholderController;
+use App\Http\Controllers\MetricsController;
 use App\Http\Controllers\Monitoring\ChangeRequestController;
 use App\Http\Controllers\Monitoring\EvmController;
 use App\Http\Controllers\Monitoring\LessonLearnedController;
@@ -28,6 +29,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HealthController::class, 'index'])->name('home');
 Route::get('/health', [HealthController::class, 'health'])->name('health');
+Route::get('/metrics', MetricsController::class)->name('metrics');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
