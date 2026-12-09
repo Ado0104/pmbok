@@ -10,7 +10,7 @@ description: "Lista ordenada de tareas TDD para la spec 009-fase-cierre"
 
 ## Phase 2: T001 — Modelo `ProjectClosure`, Índices y Servicio `ProjectClosureService`
 
-- [ ] T001 Escribir pruebas TDD (`ProjectClosureServiceTest`) e implementar `ProjectClosure`, índices MongoDB, limpieza en `RefreshesMongoDatabase` y `ProjectClosureService` (validación estricta de entregables/cambios pendientes, informe comparativo contra líneas base, aprobación/archivado en solo lectura y lecciones organizacionales).
+- [x] T001 Escribir pruebas TDD (`ProjectClosureServiceTest`) e implementar `ProjectClosure`, índices MongoDB, limpieza en `RefreshesMongoDatabase` y `ProjectClosureService` (validación estricta de entregables/cambios pendientes, informe comparativo contra líneas base, aprobación/archivado en solo lectura y lecciones organizacionales).
 
 ## Phase 3: T002 — Controlador, Form Requests, Rutas y Pruebas Feature
 

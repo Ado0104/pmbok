@@ -24,7 +24,7 @@ class LessonLearned extends Model
 {
     protected $connection = 'mongodb';
 
-    protected $collection = 'lessons_learned';
+    protected $table = 'lessons_learned';
 
     /**
      * @var list<string>

@@ -32,6 +32,7 @@ trait RefreshesMongoDatabase
             'evm_snapshots',
             'change_requests',
             'lessons_learned',
+            'project_closures',
             'password_reset_tokens',
         ] as $collection) {
             $database->selectCollection($collection)->deleteMany([]);
