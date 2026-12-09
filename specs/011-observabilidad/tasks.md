@@ -14,7 +14,7 @@ description: "Lista ordenada de tareas TDD para la spec 011-observabilidad"
 
 ## Phase 3: T002 — Prometheus, Alertas, Grafana Dashboard y Docker Compose
 
-- [ ] T002 Crear configuración versionada en `monitoring/prometheus/` (`prometheus.yml`, `alert-rules.yml`) y `monitoring/grafana/` (datasource, provisioning y dashboard `pmbok-observability.json`) e incorporar servicios `prometheus` y `grafana` en `docker-compose.yml`.
+- [x] T002 Crear configuración versionada en `monitoring/prometheus/` (`prometheus.yml`, `alert-rules.yml`) y `monitoring/grafana/` (datasource, provisioning y dashboard `pmbok-observability.json`) e incorporar servicios `prometheus` y `grafana` en `docker-compose.yml`.
 
 ## Phase 4: T003 — Entorno Efímero, Prueba de Carga, CI/CD PR & Main y Cierre
 

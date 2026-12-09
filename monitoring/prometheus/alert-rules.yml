@@ -1,0 +1,29 @@
+groups:
+  - name: pmbok_observability_alerts
+    rules:
+      - alert: HighErrorRate
+        expr: pmbok_http_error_rate > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Tasa de errores HTTP 5xx supera el 5%'
+          description: 'La tasa de errores del gestor PMBOK superó el umbral crítico de 0.05.'
+
+      - alert: HighP95Latency
+        expr: pmbok_http_latency_p95_seconds > 0.8
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Latencia p95 superior a 800ms'
+          description: 'La latencia percentil 95 superó el umbral de 0.80 segundos.'
+
+      - alert: HighMemoryUsage
+        expr: pmbok_process_memory_bytes > 268435456
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Consumo elevado de memoria PHP (> 256 MB)'
+          description: 'El proceso PHP supera los 256 MB asignados.'

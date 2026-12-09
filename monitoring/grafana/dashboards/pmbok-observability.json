@@ -1,0 +1,51 @@
+{
+  "uid": "pmbok-observability",
+  "title": "PMBOK - Observabilidad y Rendimiento",
+  "tags": ["pmbok", "laravel", "prometheus"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Latencia p95 (s)",
+      "datasource": { "type": "prometheus", "uid": "prometheus-pmbok" },
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "pmbok_http_latency_p95_seconds", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Tasa de errores 5xx",
+      "datasource": { "type": "prometheus", "uid": "prometheus-pmbok" },
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "pmbok_http_error_rate", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Peticiones por segundo (RPS)",
+      "datasource": { "type": "prometheus", "uid": "prometheus-pmbok" },
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "rate(pmbok_http_requests_total[1m])", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Consumo de memoria PHP (MB)",
+      "datasource": { "type": "prometheus", "uid": "prometheus-pmbok" },
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "targets": [{ "expr": "pmbok_process_memory_bytes / 1048576", "refId": "A" }]
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Proyectos registrados",
+      "datasource": { "type": "prometheus", "uid": "prometheus-pmbok" },
+      "gridPos": { "h": 5, "w": 12, "x": 0, "y": 6 },
+      "targets": [{ "expr": "pmbok_projects_total", "refId": "A" }]
+    }
+  ]
+}
