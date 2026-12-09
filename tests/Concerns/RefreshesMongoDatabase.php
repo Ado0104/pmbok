@@ -33,6 +33,7 @@ trait RefreshesMongoDatabase
             'change_requests',
             'lessons_learned',
             'project_closures',
+            'kpi_thresholds',
             'password_reset_tokens',
         ] as $collection) {
             $database->selectCollection($collection)->deleteMany([]);

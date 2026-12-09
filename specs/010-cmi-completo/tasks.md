@@ -10,7 +10,7 @@ description: "Lista ordenada de tareas TDD para la spec 010-cmi-completo"
 
 ## Phase 2: T001 — Modelo `KpiThreshold`, Índices y `KpiThresholdService`
 
-- [ ] T001 Escribir pruebas TDD (`KpiThresholdServiceTest`) e implementar `KpiThreshold`, `KpiThresholdService`, actualización de `EnsureMongoIndexesCommand` y limpieza en `RefreshesMongoDatabase`.
+- [x] T001 Escribir pruebas TDD (`KpiThresholdServiceTest`) e implementar `KpiThreshold`, `KpiThresholdService`, actualización de `EnsureMongoIndexesCommand` y limpieza en `RefreshesMongoDatabase`.
 
 ## Phase 3: T002 — CMI Completo en `CmiService` y Servicio `CmiExportService` (PDF/Excel)
 
